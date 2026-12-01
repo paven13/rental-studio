@@ -1,0 +1,572 @@
+export const STUDIO_INFO = {
+  name: "Air Studios Rental Space",
+  shortName: "AIR STUDIOS",
+  tagline: "Your Vision. Our Space.",
+  phoneDisplay: "+91 93634 37147",
+  phoneHref: "tel:+919363437147",
+  whatsappNumber: "919363437147",
+  addressLines: [
+    "46 C, Maravenari Main Road,",
+    "Maravenari, Salem - 7,",
+    "Tamil Nadu, India.",
+  ],
+  locationShort: "MARAVENARI, SALEM",
+  links: {
+    googleMaps: "https://share.google/1t4dbIJE0eZ1m0Z3T",
+    instagram: "https://www.instagram.com/airstudiosrentalspace/",
+    facebook: "https://www.facebook.com/people/Air-Studios-Rental-Space/61593399814165",
+    youtube: "https://www.youtube.com/@AirStudiosRentalSpace/",
+  },
+} as const;
+
+export function getWhatsAppUrl(message: string): string {
+  return `https://wa.me/${STUDIO_INFO.whatsappNumber}?text=${encodeURIComponent(message)}`;
+}
+
+export const WHATSAPP_MESSAGES = {
+  general:
+    "Hi Air Studios! I'm interested in booking your rental space. Could you please share the available slots and rental details?",
+  podcast:
+    "Hi Air Studios! I'd like to enquire about your podcast and content creation setups. Could you share available slots and setup details?",
+  photoshoot:
+    "Hi Air Studios! I'm planning a photoshoot and would love to know your available slots and studio details.",
+  backdrop: (label: string) =>
+    `Hi Air Studios! I'm interested in booking a shoot with the "${label}" backdrop. Could you share available slots and details?`,
+} as const;
+
+export type BackdropCategory =
+  | "All"
+  | "Floral & Botanical"
+  | "Textured & Minimal"
+  | "Drapes & Architectural";
+
+export interface BackdropItem {
+  id: string;
+  number: string;
+  label: string;
+  category: Exclude<BackdropCategory, "All">;
+  description: string;
+  src: string;
+  width: number;
+  height: number;
+  featured?: "tall" | "wide" | "standard";
+}
+
+export const BACKDROPS: BackdropItem[] = [
+  {
+    id: "floral-stories",
+    number: "01",
+    label: "Floral Stories",
+    category: "Floral & Botanical",
+    description:
+      "Lush coral-red peonies and lotus blooms for editorial portraits and beauty campaigns.",
+    src: "/images/backdrops/01-floral-stories.jpg",
+    width: 466,
+    height: 506,
+    featured: "tall",
+  },
+  {
+    id: "crimson-mood",
+    number: "02",
+    label: "Crimson Mood",
+    category: "Textured & Minimal",
+    description:
+      "Deep mottled crimson canvas with dramatic shadow depth for fashion and moody portraits.",
+    src: "/images/backdrops/02-crimson-mood.jpg",
+    width: 467,
+    height: 516,
+    featured: "standard",
+  },
+  {
+    id: "nature-within",
+    number: "03",
+    label: "Nature Within",
+    category: "Floral & Botanical",
+    description:
+      "Warm sunlit tree-of-life backdrop framed by twin window panels and indoor greenery.",
+    src: "/images/backdrops/03-nature-within.jpg",
+    width: 467,
+    height: 514,
+    featured: "wide",
+  },
+  {
+    id: "royal-grandeur",
+    number: "04",
+    label: "Royal Grandeur",
+    category: "Drapes & Architectural",
+    description:
+      "Palatial crimson velvet drapes, classical columns, chandelier light, and ornate floor rug.",
+    src: "/images/backdrops/04-royal-grandeur.jpg",
+    width: 467,
+    height: 519,
+    featured: "tall",
+  },
+  {
+    id: "traditional-elegance",
+    number: "05",
+    label: "Traditional Elegance",
+    category: "Floral & Botanical",
+    description:
+      "Golden jaali screens, marigold garlands, and festive florals tailored for cultural shoots.",
+    src: "/images/backdrops/05-traditional-elegance.jpg",
+    width: 467,
+    height: 553,
+    featured: "standard",
+  },
+  {
+    id: "floral-romance",
+    number: "06",
+    label: "Floral Romance",
+    category: "Floral & Botanical",
+    description:
+      "Soft ivory arch adorned with white roses, pampas plumes, and peacock feather accents.",
+    src: "/images/backdrops/06-floral-romance.jpg",
+    width: 467,
+    height: 529,
+    featured: "standard",
+  },
+  {
+    id: "monochrome-texture",
+    number: "07",
+    label: "Monochrome Texture",
+    category: "Textured & Minimal",
+    description:
+      "Charcoal-to-silver hand-brushed vignette for timeless headshots and crisp product framing.",
+    src: "/images/backdrops/07-monochrome-texture.jpg",
+    width: 467,
+    height: 539,
+    featured: "standard",
+  },
+  {
+    id: "warm-minimalism",
+    number: "08",
+    label: "Warm Minimalism",
+    category: "Textured & Minimal",
+    description:
+      "Sun-baked terracotta and sand plaster texture for clean lookbooks and personal branding.",
+    src: "/images/backdrops/08-warm-minimalism.jpg",
+    width: 467,
+    height: 517,
+    featured: "wide",
+  },
+  {
+    id: "midnight-blue",
+    number: "09",
+    label: "Midnight Blue",
+    category: "Textured & Minimal",
+    description:
+      "Deep indigo-slate textured canvas built for dramatic rim lighting and editorial contrast.",
+    src: "/images/backdrops/09-midnight-blue.jpg",
+    width: 467,
+    height: 540,
+    featured: "standard",
+  },
+  {
+    id: "teal-expressions",
+    number: "10",
+    label: "Teal Expressions",
+    category: "Textured & Minimal",
+    description:
+      "Rich painterly teal sweep offering vibrant colour separation for creators and reels.",
+    src: "/images/backdrops/10-teal-expressions.jpg",
+    width: 467,
+    height: 520,
+    featured: "standard",
+  },
+  {
+    id: "earth-tones",
+    number: "11",
+    label: "Earth Tones",
+    category: "Textured & Minimal",
+    description:
+      "Raw umber and weathered parchment patina for grounded, organic storytelling.",
+    src: "/images/backdrops/11-earth-tones.jpg",
+    width: 443,
+    height: 534,
+    featured: "standard",
+  },
+  {
+    id: "golden-drapes",
+    number: "12",
+    label: "Golden Drapes",
+    category: "Drapes & Architectural",
+    description:
+      "Luminous amber and bronze pleated curtains with a warm central glow.",
+    src: "/images/backdrops/12-golden-drapes.jpg",
+    width: 467,
+    height: 520,
+    featured: "tall",
+  },
+  {
+    id: "abstract-stories",
+    number: "13",
+    label: "Abstract Stories",
+    category: "Drapes & Architectural",
+    description:
+      "Sculptural stone-and-crimson heart forms with sheer flowing fabric on warm ochre.",
+    src: "/images/backdrops/13-abstract-stories.jpg",
+    width: 467,
+    height: 539,
+    featured: "standard",
+  },
+];
+
+export interface StudioPhoto {
+  id: string;
+  title: string;
+  subtitle: string;
+  src: string;
+  width: number;
+  height: number;
+  category: "Podcast" | "Props";
+}
+
+export const PODCAST_SETUPS: StudioPhoto[] = [
+  {
+    id: "podcast-09",
+    title: "Dual Cane Lounge — Tree Backdrop",
+    subtitle:
+      "Two-person interview configuration with cane-back armchairs, macramé pouf, and warm floor lamp.",
+    src: "/images/podcast/09-tree-duo-lounge.jpg",
+    width: 451,
+    height: 273,
+    category: "Podcast",
+  },
+  {
+    id: "podcast-06",
+    title: "Crimson Interview Pairing",
+    subtitle:
+      "Twin cane-back wooden armchairs set against a deep crimson backdrop for intimate conversations.",
+    src: "/images/podcast/06-crimson-duo-cane.jpg",
+    width: 451,
+    height: 269,
+    category: "Podcast",
+  },
+  {
+    id: "podcast-05",
+    title: "Warm Minimal Duo",
+    subtitle:
+      "Elevated bar stools with botanical accents against a neutral textured backdrop.",
+    src: "/images/podcast/05-warm-duo-stools.jpg",
+    width: 451,
+    height: 281,
+    category: "Podcast",
+  },
+  {
+    id: "podcast-08",
+    title: "Crimson Solo Host + Boom Arm",
+    subtitle:
+      "Single cane armchair with radial gobo light projection and adjustable boom arm mount.",
+    src: "/images/podcast/08-crimson-mic-solo.jpg",
+    width: 219,
+    height: 277,
+    category: "Podcast",
+  },
+  {
+    id: "podcast-12",
+    title: "Botanical Shadow Solo + Boom Arm",
+    subtitle:
+      "Warm beige backdrop with tree-canopy gobo lighting, tripod lamp, and boom arm setup.",
+    src: "/images/podcast/12-warm-tree-mic.jpg",
+    width: 221,
+    height: 273,
+    category: "Podcast",
+  },
+  {
+    id: "podcast-07",
+    title: "Teal Window-Light Solo",
+    subtitle:
+      "Window-grid light projection on teal canvas with cane seating and sunflower accents.",
+    src: "/images/podcast/07-teal-window-solo.jpg",
+    width: 224,
+    height: 277,
+    category: "Podcast",
+  },
+  {
+    id: "podcast-02",
+    title: "Midnight Blue Creator Corner",
+    subtitle:
+      "Deep blue textured backdrop with radial light pattern, bar stool, and tripod floor lamp.",
+    src: "/images/podcast/02-midnight-radial.jpg",
+    width: 219,
+    height: 277,
+    category: "Podcast",
+  },
+  {
+    id: "podcast-10",
+    title: "Dark Studio Radial Lounge",
+    subtitle:
+      "Low-key dark backdrop with soft radial light, cane armchair, and woven pouf.",
+    src: "/images/podcast/10-dark-radial-lounge.jpg",
+    width: 220,
+    height: 277,
+    category: "Podcast",
+  },
+  {
+    id: "podcast-11",
+    title: "Sunlit Blinds Minimalist",
+    subtitle:
+      "Diagonal blind-shadow lighting across warm plaster texture with tropical foliage.",
+    src: "/images/podcast/11-warm-blinds-solo.jpg",
+    width: 247,
+    height: 277,
+    category: "Podcast",
+  },
+  {
+    id: "podcast-13",
+    title: "Editorial Shelf Corner",
+    subtitle:
+      "Warm window-grid shadow with diamond wall shelf and cane-back seating.",
+    src: "/images/podcast/13-warm-grid-shelf.jpg",
+    width: 222,
+    height: 273,
+    category: "Podcast",
+  },
+  {
+    id: "podcast-01",
+    title: "Crimson Geometric Light",
+    subtitle:
+      "Warm red backdrop accented with sharp triangular light projection and bar stool.",
+    src: "/images/podcast/01-crimson-triangle.jpg",
+    width: 224,
+    height: 277,
+    category: "Podcast",
+  },
+  {
+    id: "podcast-03",
+    title: "Monochrome Gobo Studio",
+    subtitle:
+      "Grey textured canvas with patterned light projection, stool, and floor lamp.",
+    src: "/images/podcast/03-monochrome-gobo.jpg",
+    width: 224,
+    height: 273,
+    category: "Podcast",
+  },
+  {
+    id: "podcast-04",
+    title: "Executive Monochrome Setup",
+    subtitle:
+      "Three-tier wooden display shelf paired with a dark mesh studio chair.",
+    src: "/images/podcast/04-monochrome-desk.jpg",
+    width: 219,
+    height: 273,
+    category: "Podcast",
+  },
+];
+
+export const PROPS_COLLECTION: StudioPhoto[] = [
+  {
+    id: "prop-07",
+    title: "Tufted Leather Sofa",
+    subtitle:
+      "Deep espresso sofa with patterned cushions, styled under window-shadow lighting.",
+    src: "/images/props/07-leather-sofa.jpg",
+    width: 445,
+    height: 281,
+    category: "Props",
+  },
+  {
+    id: "prop-08",
+    title: "Brass Planter & Accent Chair",
+    subtitle:
+      "Tropical foliage on a slender gold stand paired with a warm wood-and-steel chair.",
+    src: "/images/props/08-chair-and-plant.jpg",
+    width: 445,
+    height: 264,
+    category: "Props",
+  },
+  {
+    id: "prop-12",
+    title: "Cane-Back Wooden Armchair",
+    subtitle: "Classic woven-cane lounge chair with neutral upholstered seat.",
+    src: "/images/props/12-cane-armchair.jpg",
+    width: 150,
+    height: 290,
+    category: "Props",
+  },
+  {
+    id: "prop-01",
+    title: "Tripod Shelf Floor Lamp",
+    subtitle:
+      "Matte black tripod lamp with patterned warm shade and integrated display tiers.",
+    src: "/images/props/01-floor-lamp.jpg",
+    width: 154,
+    height: 290,
+    category: "Props",
+  },
+  {
+    id: "prop-10",
+    title: "Diamond Wooden Wall Shelf",
+    subtitle: "Geometric timber shelf styled with editorial books and magazines.",
+    src: "/images/props/10-diamond-shelf.jpg",
+    width: 311,
+    height: 286,
+    category: "Props",
+  },
+  {
+    id: "prop-04",
+    title: "Macramé Woven Pouf",
+    subtitle: "Hand-knotted cotton pouf stool on turned wooden legs.",
+    src: "/images/props/04-macrame-pouf.jpg",
+    width: 154,
+    height: 286,
+    category: "Props",
+  },
+  {
+    id: "prop-09",
+    title: "Vintage Yellow Payphone",
+    subtitle: "Retro public telephone prop for editorial, music, and storytelling sets.",
+    src: "/images/props/09-vintage-payphone.jpg",
+    width: 154,
+    height: 286,
+    category: "Props",
+  },
+  {
+    id: "prop-13",
+    title: "Ornate Persian-Style Rug",
+    subtitle:
+      "Blue and ivory medallion carpet for floor seating and traditional compositions.",
+    src: "/images/props/13-persian-rug.jpg",
+    width: 153,
+    height: 290,
+    category: "Props",
+  },
+  {
+    id: "prop-11",
+    title: "Three-Tier Display Shelf",
+    subtitle:
+      "Asymmetric wooden shelving unit with greenery and warm Edison bulb accent.",
+    src: "/images/props/11-tier-shelf.jpg",
+    width: 154,
+    height: 290,
+    category: "Props",
+  },
+  {
+    id: "prop-02",
+    title: "Botanical Brass Stand",
+    subtitle: "Broad-leaf indoor plant elevated in a brushed gold planter.",
+    src: "/images/props/02-gold-stand-plant.jpg",
+    width: 150,
+    height: 290,
+    category: "Props",
+  },
+  {
+    id: "prop-03",
+    title: "Sunflower Arrangement",
+    subtitle: "Tall sculptural sunflower stems in a textured dark vase.",
+    src: "/images/props/03-sunflower-vase.jpg",
+    width: 153,
+    height: 290,
+    category: "Props",
+  },
+  {
+    id: "prop-06",
+    title: "Timber & Steel Bar Stool",
+    subtitle: "High-profile creator stool with walnut-tone seat and backrest.",
+    src: "/images/props/06-bar-stool.jpg",
+    width: 153,
+    height: 286,
+    category: "Props",
+  },
+  {
+    id: "prop-05",
+    title: "Marigold Painted Planter",
+    subtitle:
+      "Vibrant cobalt sculptural accent dressed with fresh-look marigold garlands.",
+    src: "/images/props/05-floral-tire-planter.jpg",
+    width: 150,
+    height: 286,
+    category: "Props",
+  },
+];
+
+export const USE_CASES = [
+  {
+    title: "Portrait Photography",
+    description:
+      "Controlled lighting and thirteen distinct backdrops for expressive individual and couple portraits.",
+  },
+  {
+    title: "Model Portfolios",
+    description:
+      "Versatile textures, dramatic drapes, and clean minimal walls to build multi-look agency books.",
+  },
+  {
+    title: "Product Photography",
+    description:
+      "Clean surfaces, curated props, and textured canvases tailored for commercial tabletop and lifestyle shoots.",
+  },
+  {
+    title: "Brand Campaigns",
+    description:
+      "Cohesive visual environments for fashion lookbooks, seasonal launches, and advertising productions.",
+  },
+  {
+    title: "Reels & Social Content",
+    description:
+      "Ready-to-shoot corners with gobo shadows and colour-rich walls designed for vertical video.",
+  },
+  {
+    title: "Podcasts & Interviews",
+    description:
+      "Multiple seating arrangements and atmospheric backdrops for solo hosts and two-person conversations.",
+  },
+  {
+    title: "YouTube Productions",
+    description:
+      "Spacious, air-conditioned framing with adaptable furniture for long-form video creators.",
+  },
+  {
+    title: "Short Films",
+    description:
+      "Quiet, private interior space with flexible props and lighting for narrative indoor scenes.",
+  },
+  {
+    title: "Personal Branding",
+    description:
+      "Polished, distraction-free settings for founders, artists, educators, and makeup shoots.",
+  },
+] as const;
+
+export const FACILITIES = [
+  {
+    title: "Professional Lighting",
+    detail:
+      "Studio lighting and gobo shadow projections ready to shape mood and depth.",
+  },
+  {
+    title: "Backdrop Arrangements",
+    detail:
+      "Thirteen curated backdrops spanning floral, textured, draped, and minimal themes.",
+  },
+  {
+    title: "Makeup & Dressing Room",
+    detail:
+      "Dedicated private prep space for wardrobe changes, hair, and makeup touch-ups.",
+  },
+  {
+    title: "Air Conditioning",
+    detail:
+      "Climate-controlled shooting floor to keep talent and gear comfortable.",
+  },
+  {
+    title: "Internet Access",
+    detail:
+      "On-site connectivity for client previews, tethering, and quick transfers.",
+  },
+  {
+    title: "Music System",
+    detail:
+      "Built-in audio playback to set the right energy on set during shoots.",
+  },
+  {
+    title: "Power Backup",
+    detail:
+      "Reliable backup power so lighting and production schedules stay uninterrupted.",
+  },
+  {
+    title: "Ready-to-Shoot Environment",
+    detail:
+      "Spacious, pre-arranged floor with 24/7 availability advertised—confirm your preferred slot in advance.",
+  },
+] as const;
