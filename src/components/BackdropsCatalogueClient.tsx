@@ -104,6 +104,7 @@ export function BackdropsCatalogueClient() {
               >
                 <div className={`relative w-full overflow-hidden ${aspectClass}`}>
                   <Image
+                    quality={90}
                     src={item.src}
                     alt={`${item.label} studio backdrop at Air Studios Salem`}
                     fill

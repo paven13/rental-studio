@@ -9,7 +9,7 @@ import {
 export const metadata: Metadata = {
   title: "Contact & Booking",
   description:
-    "Book your shoot slot at Air Studios Rental Space, 46 C Maravenari Main Road, Salem - 7. Enquire on WhatsApp or call +91 93634 37147.",
+    "Book your shoot slot at Air Studios Rental Space, No 46/B, Maravaneri Main Rd, Salem - 636007. Enquire on WhatsApp or call +91 93634 37147.",
 };
 
 export default function ContactPage() {
@@ -21,7 +21,9 @@ export default function ContactPage() {
             LOCATION &amp; BOOKING // SALEM
           </p>
           <h1 className="font-editorial mt-3 text-4xl font-bold uppercase leading-[1.02] tracking-[-0.02em] sm:text-6xl lg:text-7xl">
-            Contact<span className="text-[#E10600]">.</span>
+            The Stage Is Set.
+            <br />
+            Are You<span className="text-[#E10600]">?</span>
           </h1>
         </div>
 
@@ -118,12 +120,13 @@ export default function ContactPage() {
                 DIRECT BOOKING ENQUIRY
               </p>
               <h2 className="font-editorial mt-3 text-3xl font-bold uppercase leading-tight text-[#F5F5F5] sm:text-4xl">
-                Reserve Your Slot<span className="text-[#E10600]">.</span>
+                Pick Your Date. We&apos;ll Set The Scene
+                <span className="text-[#E10600]">.</span>
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-[#C0C0C0]">
-                24/7 availability is advertised—message us on WhatsApp to
-                confirm your preferred date, shoot timing, and backdrop or
-                podcast setup.
+                Got a date in mind? Let&apos;s make it a shoot day. Reach out on
+                WhatsApp, check available slots and get your favourite setup
+                reserved.
               </p>
 
               <div className="mt-8 space-y-3">

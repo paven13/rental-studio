@@ -31,7 +31,10 @@ export function Footer() {
             <p className="font-tech mt-1.5 text-[11px] uppercase tracking-[0.18em] text-[#E10600]">
               {STUDIO_INFO.tagline}
             </p>
-            <address className="mt-5 not-italic text-sm leading-relaxed text-[#C0C0C0]">
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#C0C0C0]">
+              {STUDIO_INFO.about}
+            </p>
+            <address className="mt-4 not-italic text-sm leading-relaxed text-[#C0C0C0]">
               {STUDIO_INFO.addressLines.map((line) => (
                 <span key={line} className="block">
                   {line}
@@ -101,7 +104,7 @@ export function Footer() {
 
         <div className="font-tech mt-8 flex flex-col items-start justify-between gap-3 text-[11px] uppercase tracking-[0.14em] text-[#C0C0C0]/70 sm:flex-row sm:items-center">
           <p>&copy; 2026 {STUDIO_INFO.name}. All rights reserved.</p>
-          <p>Maravenari, Salem, Tamil Nadu</p>
+          <p>Maravaneri, Salem, Tamil Nadu</p>
         </div>
       </div>
     </footer>

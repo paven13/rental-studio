@@ -13,7 +13,7 @@ import {
 export const metadata: Metadata = {
   title: "The Studio & Facilities",
   description:
-    "Explore Air Studios Rental Space in Maravenari, Salem—featuring studio lighting, 13 backdrops, makeup and dressing room, air conditioning, and ready-to-shoot production amenities.",
+    "Explore Air Studios Rental Space in Maravaneri, Salem—featuring studio lighting, 13 backdrops, makeup and dressing room, air conditioning, and ready-to-shoot production amenities.",
 };
 
 export default function StudioPage() {
@@ -46,6 +46,7 @@ export default function StudioPage() {
           <div className="mt-12 grid gap-6 lg:grid-cols-12">
             <div className="relative aspect-[16/10] overflow-hidden border border-[#474746] bg-[#2A2A2A] lg:col-span-8">
               <Image
+                quality={90}
                 src="/images/podcast/09-tree-duo-lounge.jpg"
                 alt="Air Studios main floor with tree backdrop and cane armchairs"
                 fill
@@ -57,6 +58,7 @@ export default function StudioPage() {
             <div className="flex flex-col justify-between gap-6 lg:col-span-4">
               <div className="relative aspect-[4/3] overflow-hidden border border-[#474746] bg-[#2A2A2A]">
                 <Image
+                  quality={90}
                   src="/images/props/08-chair-and-plant.jpg"
                   alt="Studio lighting and seating detail at Air Studios"
                   fill

@@ -39,6 +39,7 @@ export function PropsCatalogueClient() {
         >
           <div className="relative aspect-[16/10] w-full overflow-hidden">
             <Image
+              quality={90}
               src={anchorPair[0].src}
               alt={anchorPair[0].title}
               fill
@@ -68,6 +69,7 @@ export function PropsCatalogueClient() {
         >
           <div className="relative aspect-[16/11] w-full overflow-hidden">
             <Image
+              quality={90}
               src={anchorPair[1].src}
               alt={anchorPair[1].title}
               fill
@@ -110,6 +112,7 @@ export function PropsCatalogueClient() {
                 }`}
               >
                 <Image
+                  quality={90}
                   src={prop.src}
                   alt={prop.title}
                   fill

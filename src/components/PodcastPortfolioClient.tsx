@@ -40,6 +40,7 @@ export function PodcastPortfolioClient() {
           >
             <div className="relative aspect-[16/10] w-full overflow-hidden">
               <Image
+                quality={90}
                 src={wideSetups[0].src}
                 alt={wideSetups[0].title}
                 fill
@@ -76,6 +77,7 @@ export function PodcastPortfolioClient() {
             >
               <div className="relative aspect-[16/9] w-full overflow-hidden">
                 <Image
+                  quality={90}
                   src={item.src}
                   alt={item.title}
                   fill
@@ -129,6 +131,7 @@ export function PodcastPortfolioClient() {
               >
                 <div className="relative aspect-[4/5] w-full overflow-hidden border border-[#C0C0C0]/18 bg-[#1D1D1D]">
                   <Image
+                    quality={90}
                     src={item.src}
                     alt={item.title}
                     fill

@@ -32,11 +32,11 @@ export const metadata: Metadata = {
     template: "%s | Air Studios Rental Space",
   },
   description:
-    "Explore Air Studios Rental Space in Maravenari, Salem. Discover creative backdrops, studio props and podcast setups for photography, content creation and professional shoots.",
+    "Explore Air Studios Rental Space in Maravaneri, Salem. Discover creative backdrops, studio props and podcast setups for photography, content creation and professional shoots.",
   openGraph: {
     title: "Air Studios Rental Space | Photography & Podcast Studio in Salem",
     description:
-      "Explore Air Studios Rental Space in Maravenari, Salem. Discover creative backdrops, studio props and podcast setups for photography, content creation and professional shoots.",
+      "Explore Air Studios Rental Space in Maravaneri, Salem. Discover creative backdrops, studio props and podcast setups for photography, content creation and professional shoots.",
     type: "website",
     locale: "en_IN",
     siteName: "Air Studios Rental Space",

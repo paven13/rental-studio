@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowUpRight, Phone } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Phone } from "lucide-react";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import {
   STUDIO_INFO,
@@ -11,15 +11,26 @@ import {
   getWhatsAppUrl,
 } from "@/data/studioData";
 
-const NAV_ROUTES = [
+type NavLink = { label: string; href: string };
+type NavGroup = { label: string; children: NavLink[] };
+type NavItem = NavLink | NavGroup;
+
+const NAV_ITEMS: NavItem[] = [
   { label: "Home", href: "/" },
-  { label: "Studio", href: "/studio" },
-  { label: "Backdrops", href: "/backdrops" },
-  { label: "Podcast", href: "/podcast" },
-  { label: "Props", href: "/props" },
+  { label: "Our Studio", href: "/studio" },
+  {
+    label: "Props",
+    children: [
+      { label: "Backdrops", href: "/backdrops" },
+      { label: "Props", href: "/props" },
+      { label: "Podcast", href: "/podcast" },
+    ],
+  },
   { label: "Gallery", href: "/gallery" },
   { label: "Contact", href: "/contact" },
-] as const;
+];
+
+const isGroup = (item: NavItem): item is NavGroup => "children" in item;
 
 const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
 const EASE_IN: [number, number, number, number] = [0.4, 0, 1, 1];
@@ -43,6 +54,90 @@ function HamburgerIcon({ open }: { open: boolean }) {
         className="absolute h-[1.5px] w-5 bg-current"
       />
     </span>
+  );
+}
+
+function NavDropdown({
+  group,
+  pathname,
+}: {
+  group: NavGroup;
+  pathname: string;
+}) {
+  const [open, setOpen] = useState(false);
+  const active = group.children.some((c) => c.href === pathname);
+
+  return (
+    <div
+      className="relative"
+      onMouseEnter={() => setOpen(true)}
+      onMouseLeave={() => setOpen(false)}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node)) setOpen(false);
+      }}
+      onKeyDown={(e) => {
+        if (e.key === "Escape") setOpen(false);
+      }}
+    >
+      <button
+        type="button"
+        onClick={() => setOpen((prev) => !prev)}
+        aria-expanded={open}
+        aria-haspopup="true"
+        className={`font-tech relative flex items-center gap-1 py-1 text-[11px] uppercase tracking-[0.14em] transition-colors duration-150 ${
+          active || open
+            ? "text-[#F5F5F5]"
+            : "text-[#C0C0C0] hover:text-[#F5F5F5]"
+        }`}
+      >
+        {group.label}
+        <ChevronDown
+          className={`h-3 w-3 transition-transform duration-200 ${
+            open ? "rotate-180" : ""
+          }`}
+        />
+        {active && (
+          <span className="absolute inset-x-0 -bottom-0.5 h-[2px] bg-[#E10600]" />
+        )}
+      </button>
+
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ opacity: 0, y: -6 }}
+            animate={{ opacity: 1, y: 0, transition: { duration: 0.18, ease: EASE_OUT } }}
+            exit={{ opacity: 0, y: -4, transition: { duration: 0.12, ease: EASE_IN } }}
+            className="absolute left-1/2 top-full -translate-x-1/2 pt-3"
+          >
+            <div className="min-w-[170px] border border-[#474746] bg-[#1C1C1C] py-2 shadow-xl shadow-black/40">
+              {group.children.map((child) => {
+                const childActive = pathname === child.href;
+                return (
+                  <Link
+                    key={child.href}
+                    href={child.href}
+                    onClick={() => setOpen(false)}
+                    aria-current={childActive ? "page" : undefined}
+                    className={`font-tech flex items-center gap-2 px-4 py-2.5 text-[11px] uppercase tracking-[0.14em] transition-colors duration-150 ${
+                      childActive
+                        ? "text-[#F5F5F5]"
+                        : "text-[#C0C0C0] hover:bg-[#262626] hover:text-[#F5F5F5]"
+                    }`}
+                  >
+                    <span
+                      className={`h-[2px] w-2 ${
+                        childActive ? "bg-[#E10600]" : "bg-[#474746]"
+                      }`}
+                    />
+                    {child.label}
+                  </Link>
+                );
+              })}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
   );
 }
 
@@ -106,7 +201,16 @@ export function Navbar() {
             aria-label="Primary Navigation"
             className="hidden items-center gap-6 lg:flex xl:gap-8"
           >
-            {NAV_ROUTES.map((route) => {
+            {NAV_ITEMS.map((route) => {
+              if (isGroup(route)) {
+                return (
+                  <NavDropdown
+                    key={route.label}
+                    group={route}
+                    pathname={pathname}
+                  />
+                );
+              }
               const active = pathname === route.href;
               return (
                 <Link
@@ -199,7 +303,7 @@ export function Navbar() {
                     AIR STUDIOS
                   </span>
                   <span className="font-tech mt-1 text-[9px] uppercase tracking-[0.18em] text-[#C0C0C0]">
-                    MARAVENARI, SALEM
+                    MARAVANERI, SALEM
                   </span>
                 </Link>
                 <button
@@ -216,7 +320,57 @@ export function Navbar() {
                 aria-label="Mobile Navigation Links"
                 className="my-auto flex flex-col gap-2 py-6"
               >
-                {NAV_ROUTES.map((route, idx) => {
+                {NAV_ITEMS.map((route, idx) => {
+                  if (isGroup(route)) {
+                    return (
+                      <motion.div
+                        key={route.label}
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{
+                          opacity: 1,
+                          y: 0,
+                          transition: {
+                            duration: 0.28,
+                            delay: 0.14 + idx * 0.055,
+                            ease: EASE_OUT,
+                          },
+                        }}
+                        exit={{
+                          opacity: 0,
+                          y: -4,
+                          transition: { duration: 0.14, ease: EASE_IN },
+                        }}
+                        className="border-b border-[#474746]/70 pb-3"
+                      >
+                        <div className="flex items-baseline justify-between font-editorial text-2xl font-semibold tracking-[-0.01em] text-[#F5F5F5] sm:text-3xl">
+                          <span>{route.label}</span>
+                          <span className="font-tech text-[10px] uppercase tracking-[0.18em] text-[#C0C0C0]">
+                            {String(idx + 1).padStart(2, "0")}
+                          </span>
+                        </div>
+                        <div className="mt-2 flex flex-col gap-1.5 border-l border-[#474746] pl-4">
+                          {route.children.map((child) => {
+                            const childActive = pathname === child.href;
+                            return (
+                              <Link
+                                key={child.href}
+                                href={child.href}
+                                onClick={() => setMobileOpen(false)}
+                                aria-current={childActive ? "page" : undefined}
+                                className={`font-editorial text-lg font-medium transition-colors sm:text-xl ${
+                                  childActive
+                                    ? "text-[#E10600]"
+                                    : "text-[#C0C0C0] hover:text-[#F5F5F5]"
+                                }`}
+                              >
+                                {child.label}
+                              </Link>
+                            );
+                          })}
+                        </div>
+                      </motion.div>
+                    );
+                  }
                   const active = pathname === route.href;
                   return (
                     <motion.div
@@ -264,7 +418,7 @@ export function Navbar() {
                   y: 0,
                   transition: {
                     duration: 0.25,
-                    delay: 0.14 + NAV_ROUTES.length * 0.055,
+                    delay: 0.14 + NAV_ITEMS.length * 0.055,
                     ease: EASE_OUT,
                   },
                 }}

@@ -87,6 +87,7 @@ export function Lightbox({
         <div className="relative flex min-h-[44vh] flex-1 items-center justify-center bg-[#141414] p-4 sm:min-h-[58vh] sm:p-8">
           <div className="relative flex max-h-[68vh] w-full items-center justify-center">
             <Image
+              quality={90}
               src={current.src}
               alt={current.title}
               width={current.width}

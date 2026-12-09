@@ -6,11 +6,13 @@ export const STUDIO_INFO = {
   phoneHref: "tel:+919363437147",
   whatsappNumber: "919363437147",
   addressLines: [
-    "46 C, Maravenari Main Road,",
-    "Maravenari, Salem - 7,",
+    "No 46/B, Maravaneri Main Rd,",
+    "Maravaneri, Salem - 636007,",
     "Tamil Nadu, India.",
   ],
-  locationShort: "MARAVENARI, SALEM",
+  about:
+    "Your next creative idea deserves the perfect setting. Step into a premium studio space rental in Salem, designed for photoshoots, podcasts, brand campaigns and content creation. Your vision, our space, endless possibilities.",
+  locationShort: "MARAVANERI, SALEM",
   links: {
     googleMaps: "https://share.google/1t4dbIJE0eZ1m0Z3T",
     instagram: "https://www.instagram.com/airstudiosrentalspace/",
@@ -61,8 +63,8 @@ export const BACKDROPS: BackdropItem[] = [
     description:
       "Lush coral-red peonies and lotus blooms for editorial portraits and beauty campaigns.",
     src: "/images/backdrops/01-floral-stories.jpg",
-    width: 466,
-    height: 506,
+    width: 1707,
+    height: 2560,
     featured: "tall",
   },
   {
@@ -73,8 +75,8 @@ export const BACKDROPS: BackdropItem[] = [
     description:
       "Deep mottled crimson canvas with dramatic shadow depth for fashion and moody portraits.",
     src: "/images/backdrops/02-crimson-mood.jpg",
-    width: 467,
-    height: 516,
+    width: 1707,
+    height: 2560,
     featured: "standard",
   },
   {
@@ -85,8 +87,8 @@ export const BACKDROPS: BackdropItem[] = [
     description:
       "Warm sunlit tree-of-life backdrop framed by twin window panels and indoor greenery.",
     src: "/images/backdrops/03-nature-within.jpg",
-    width: 467,
-    height: 514,
+    width: 2560,
+    height: 1707,
     featured: "wide",
   },
   {
@@ -97,8 +99,8 @@ export const BACKDROPS: BackdropItem[] = [
     description:
       "Palatial crimson velvet drapes, classical columns, chandelier light, and ornate floor rug.",
     src: "/images/backdrops/04-royal-grandeur.jpg",
-    width: 467,
-    height: 519,
+    width: 1707,
+    height: 2560,
     featured: "tall",
   },
   {
@@ -109,8 +111,8 @@ export const BACKDROPS: BackdropItem[] = [
     description:
       "Golden jaali screens, marigold garlands, and festive florals tailored for cultural shoots.",
     src: "/images/backdrops/05-traditional-elegance.jpg",
-    width: 467,
-    height: 553,
+    width: 1707,
+    height: 2560,
     featured: "standard",
   },
   {
@@ -121,8 +123,8 @@ export const BACKDROPS: BackdropItem[] = [
     description:
       "Soft ivory arch adorned with white roses, pampas plumes, and peacock feather accents.",
     src: "/images/backdrops/06-floral-romance.jpg",
-    width: 467,
-    height: 529,
+    width: 1707,
+    height: 2560,
     featured: "standard",
   },
   {
@@ -133,8 +135,8 @@ export const BACKDROPS: BackdropItem[] = [
     description:
       "Charcoal-to-silver hand-brushed vignette for timeless headshots and crisp product framing.",
     src: "/images/backdrops/07-monochrome-texture.jpg",
-    width: 467,
-    height: 539,
+    width: 1707,
+    height: 2560,
     featured: "standard",
   },
   {
@@ -145,8 +147,8 @@ export const BACKDROPS: BackdropItem[] = [
     description:
       "Sun-baked terracotta and sand plaster texture for clean lookbooks and personal branding.",
     src: "/images/backdrops/08-warm-minimalism.jpg",
-    width: 467,
-    height: 517,
+    width: 1707,
+    height: 2560,
     featured: "wide",
   },
   {
@@ -157,8 +159,8 @@ export const BACKDROPS: BackdropItem[] = [
     description:
       "Deep indigo-slate textured canvas built for dramatic rim lighting and editorial contrast.",
     src: "/images/backdrops/09-midnight-blue.jpg",
-    width: 467,
-    height: 540,
+    width: 1707,
+    height: 2560,
     featured: "standard",
   },
   {
@@ -169,8 +171,8 @@ export const BACKDROPS: BackdropItem[] = [
     description:
       "Rich painterly teal sweep offering vibrant colour separation for creators and reels.",
     src: "/images/backdrops/10-teal-expressions.jpg",
-    width: 467,
-    height: 520,
+    width: 1707,
+    height: 2560,
     featured: "standard",
   },
   {
@@ -181,8 +183,8 @@ export const BACKDROPS: BackdropItem[] = [
     description:
       "Raw umber and weathered parchment patina for grounded, organic storytelling.",
     src: "/images/backdrops/11-earth-tones.jpg",
-    width: 443,
-    height: 534,
+    width: 1707,
+    height: 2560,
     featured: "standard",
   },
   {
@@ -193,8 +195,8 @@ export const BACKDROPS: BackdropItem[] = [
     description:
       "Luminous amber and bronze pleated curtains with a warm central glow.",
     src: "/images/backdrops/12-golden-drapes.jpg",
-    width: 467,
-    height: 520,
+    width: 1707,
+    height: 2560,
     featured: "tall",
   },
   {
@@ -205,8 +207,8 @@ export const BACKDROPS: BackdropItem[] = [
     description:
       "Sculptural stone-and-crimson heart forms with sheer flowing fabric on warm ochre.",
     src: "/images/backdrops/13-abstract-stories.jpg",
-    width: 467,
-    height: 539,
+    width: 1707,
+    height: 2560,
     featured: "standard",
   },
 ];
@@ -228,8 +230,8 @@ export const PODCAST_SETUPS: StudioPhoto[] = [
     subtitle:
       "Two-person interview configuration with cane-back armchairs, macramé pouf, and warm floor lamp.",
     src: "/images/podcast/09-tree-duo-lounge.jpg",
-    width: 451,
-    height: 273,
+    width: 2560,
+    height: 1707,
     category: "Podcast",
   },
   {
@@ -238,8 +240,8 @@ export const PODCAST_SETUPS: StudioPhoto[] = [
     subtitle:
       "Twin cane-back wooden armchairs set against a deep crimson backdrop for intimate conversations.",
     src: "/images/podcast/06-crimson-duo-cane.jpg",
-    width: 451,
-    height: 269,
+    width: 2560,
+    height: 1707,
     category: "Podcast",
   },
   {
@@ -248,28 +250,28 @@ export const PODCAST_SETUPS: StudioPhoto[] = [
     subtitle:
       "Elevated bar stools with botanical accents against a neutral textured backdrop.",
     src: "/images/podcast/05-warm-duo-stools.jpg",
-    width: 451,
-    height: 281,
+    width: 1707,
+    height: 2560,
     category: "Podcast",
   },
   {
     id: "podcast-08",
-    title: "Crimson Solo Host + Boom Arm",
+    title: "Crimson Interview Desk",
     subtitle:
-      "Single cane armchair with radial gobo light projection and adjustable boom arm mount.",
-    src: "/images/podcast/08-crimson-mic-solo.jpg",
-    width: 219,
-    height: 277,
+      "Two-seat wooden desk on crimson canvas with a floral gobo projection and tabletop styling.",
+    src: "/images/podcast/08-crimson-desk-duo.jpg",
+    width: 2560,
+    height: 1707,
     category: "Podcast",
   },
   {
     id: "podcast-12",
-    title: "Botanical Shadow Solo + Boom Arm",
+    title: "Midnight Roundtable",
     subtitle:
-      "Warm beige backdrop with tree-canopy gobo lighting, tripod lamp, and boom arm setup.",
-    src: "/images/podcast/12-warm-tree-mic.jpg",
-    width: 221,
-    height: 273,
+      "Dark draped backdrop with a dotted light pattern, shared desk, bar stools, and mic stand.",
+    src: "/images/podcast/12-midnight-roundtable.jpg",
+    width: 2560,
+    height: 1707,
     category: "Podcast",
   },
   {
@@ -278,8 +280,8 @@ export const PODCAST_SETUPS: StudioPhoto[] = [
     subtitle:
       "Window-grid light projection on teal canvas with cane seating and sunflower accents.",
     src: "/images/podcast/07-teal-window-solo.jpg",
-    width: 224,
-    height: 277,
+    width: 1707,
+    height: 2560,
     category: "Podcast",
   },
   {
@@ -288,8 +290,8 @@ export const PODCAST_SETUPS: StudioPhoto[] = [
     subtitle:
       "Deep blue textured backdrop with radial light pattern, bar stool, and tripod floor lamp.",
     src: "/images/podcast/02-midnight-radial.jpg",
-    width: 219,
-    height: 277,
+    width: 1707,
+    height: 2560,
     category: "Podcast",
   },
   {
@@ -298,8 +300,8 @@ export const PODCAST_SETUPS: StudioPhoto[] = [
     subtitle:
       "Low-key dark backdrop with soft radial light, cane armchair, and woven pouf.",
     src: "/images/podcast/10-dark-radial-lounge.jpg",
-    width: 220,
-    height: 277,
+    width: 1707,
+    height: 2560,
     category: "Podcast",
   },
   {
@@ -308,8 +310,8 @@ export const PODCAST_SETUPS: StudioPhoto[] = [
     subtitle:
       "Diagonal blind-shadow lighting across warm plaster texture with tropical foliage.",
     src: "/images/podcast/11-warm-blinds-solo.jpg",
-    width: 247,
-    height: 277,
+    width: 1707,
+    height: 2560,
     category: "Podcast",
   },
   {
@@ -318,8 +320,8 @@ export const PODCAST_SETUPS: StudioPhoto[] = [
     subtitle:
       "Warm window-grid shadow with diamond wall shelf and cane-back seating.",
     src: "/images/podcast/13-warm-grid-shelf.jpg",
-    width: 222,
-    height: 273,
+    width: 1707,
+    height: 2560,
     category: "Podcast",
   },
   {
@@ -328,8 +330,8 @@ export const PODCAST_SETUPS: StudioPhoto[] = [
     subtitle:
       "Warm red backdrop accented with sharp triangular light projection and bar stool.",
     src: "/images/podcast/01-crimson-triangle.jpg",
-    width: 224,
-    height: 277,
+    width: 1707,
+    height: 2560,
     category: "Podcast",
   },
   {
@@ -338,8 +340,8 @@ export const PODCAST_SETUPS: StudioPhoto[] = [
     subtitle:
       "Grey textured canvas with patterned light projection, stool, and floor lamp.",
     src: "/images/podcast/03-monochrome-gobo.jpg",
-    width: 224,
-    height: 273,
+    width: 1707,
+    height: 2560,
     category: "Podcast",
   },
   {
@@ -348,8 +350,8 @@ export const PODCAST_SETUPS: StudioPhoto[] = [
     subtitle:
       "Three-tier wooden display shelf paired with a dark mesh studio chair.",
     src: "/images/podcast/04-monochrome-desk.jpg",
-    width: 219,
-    height: 273,
+    width: 1707,
+    height: 2560,
     category: "Podcast",
   },
 ];
@@ -361,8 +363,8 @@ export const PROPS_COLLECTION: StudioPhoto[] = [
     subtitle:
       "Deep espresso sofa with patterned cushions, styled under window-shadow lighting.",
     src: "/images/props/07-leather-sofa.jpg",
-    width: 445,
-    height: 281,
+    width: 2560,
+    height: 1707,
     category: "Props",
   },
   {
@@ -371,17 +373,17 @@ export const PROPS_COLLECTION: StudioPhoto[] = [
     subtitle:
       "Tropical foliage on a slender gold stand paired with a warm wood-and-steel chair.",
     src: "/images/props/08-chair-and-plant.jpg",
-    width: 445,
-    height: 264,
+    width: 2560,
+    height: 1707,
     category: "Props",
   },
   {
     id: "prop-12",
-    title: "Cane-Back Wooden Armchair",
-    subtitle: "Classic woven-cane lounge chair with neutral upholstered seat.",
-    src: "/images/props/12-cane-armchair.jpg",
-    width: 150,
-    height: 290,
+    title: "Vintage Gas Lantern",
+    subtitle: "Rustic red pressure lantern with a mesh hood, an easy period-style accent.",
+    src: "/images/props/12-gas-lantern.jpg",
+    width: 1707,
+    height: 2560,
     category: "Props",
   },
   {
@@ -390,8 +392,8 @@ export const PROPS_COLLECTION: StudioPhoto[] = [
     subtitle:
       "Matte black tripod lamp with patterned warm shade and integrated display tiers.",
     src: "/images/props/01-floor-lamp.jpg",
-    width: 154,
-    height: 290,
+    width: 1707,
+    height: 2560,
     category: "Props",
   },
   {
@@ -399,8 +401,8 @@ export const PROPS_COLLECTION: StudioPhoto[] = [
     title: "Diamond Wooden Wall Shelf",
     subtitle: "Geometric timber shelf styled with editorial books and magazines.",
     src: "/images/props/10-diamond-shelf.jpg",
-    width: 311,
-    height: 286,
+    width: 2560,
+    height: 1707,
     category: "Props",
   },
   {
@@ -408,8 +410,8 @@ export const PROPS_COLLECTION: StudioPhoto[] = [
     title: "Macramé Woven Pouf",
     subtitle: "Hand-knotted cotton pouf stool on turned wooden legs.",
     src: "/images/props/04-macrame-pouf.jpg",
-    width: 154,
-    height: 286,
+    width: 2560,
+    height: 1707,
     category: "Props",
   },
   {
@@ -417,8 +419,8 @@ export const PROPS_COLLECTION: StudioPhoto[] = [
     title: "Vintage Yellow Payphone",
     subtitle: "Retro public telephone prop for editorial, music, and storytelling sets.",
     src: "/images/props/09-vintage-payphone.jpg",
-    width: 154,
-    height: 286,
+    width: 1707,
+    height: 2560,
     category: "Props",
   },
   {
@@ -427,8 +429,8 @@ export const PROPS_COLLECTION: StudioPhoto[] = [
     subtitle:
       "Blue and ivory medallion carpet for floor seating and traditional compositions.",
     src: "/images/props/13-persian-rug.jpg",
-    width: 153,
-    height: 290,
+    width: 2560,
+    height: 1707,
     category: "Props",
   },
   {
@@ -437,8 +439,8 @@ export const PROPS_COLLECTION: StudioPhoto[] = [
     subtitle:
       "Asymmetric wooden shelving unit with greenery and warm Edison bulb accent.",
     src: "/images/props/11-tier-shelf.jpg",
-    width: 154,
-    height: 290,
+    width: 1707,
+    height: 2560,
     category: "Props",
   },
   {
@@ -446,8 +448,8 @@ export const PROPS_COLLECTION: StudioPhoto[] = [
     title: "Botanical Brass Stand",
     subtitle: "Broad-leaf indoor plant elevated in a brushed gold planter.",
     src: "/images/props/02-gold-stand-plant.jpg",
-    width: 150,
-    height: 290,
+    width: 1707,
+    height: 2560,
     category: "Props",
   },
   {
@@ -455,8 +457,8 @@ export const PROPS_COLLECTION: StudioPhoto[] = [
     title: "Sunflower Arrangement",
     subtitle: "Tall sculptural sunflower stems in a textured dark vase.",
     src: "/images/props/03-sunflower-vase.jpg",
-    width: 153,
-    height: 290,
+    width: 1707,
+    height: 2560,
     category: "Props",
   },
   {
@@ -464,8 +466,8 @@ export const PROPS_COLLECTION: StudioPhoto[] = [
     title: "Timber & Steel Bar Stool",
     subtitle: "High-profile creator stool with walnut-tone seat and backrest.",
     src: "/images/props/06-bar-stool.jpg",
-    width: 153,
-    height: 286,
+    width: 1707,
+    height: 2560,
     category: "Props",
   },
   {
@@ -474,8 +476,8 @@ export const PROPS_COLLECTION: StudioPhoto[] = [
     subtitle:
       "Vibrant cobalt sculptural accent dressed with fresh-look marigold garlands.",
     src: "/images/props/05-floral-tire-planter.jpg",
-    width: 150,
-    height: 286,
+    width: 1707,
+    height: 2560,
     category: "Props",
   },
 ];

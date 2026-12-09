@@ -28,10 +28,19 @@ const FEATURED_BACKDROPS = [
   },
 ] as const;
 
+const STUDIO_FEATURES = [
+  "Professional Studio Setup",
+  "Creative Backdrops",
+  "Curated Props",
+  "Premium Lighting",
+  "Makeup & Dressing Room",
+  "24/7 Available",
+] as const;
+
 const STUDIO_ROUTES = [
   {
     code: "01",
-    label: "The Studio & Facilities",
+    label: "Studio & Facilities",
     meta: "Lighting · Dressing Room · A/C",
     href: "/studio",
   },
@@ -62,6 +71,7 @@ export default function HomePage() {
       <section className="relative flex min-h-[90vh] flex-col justify-between overflow-hidden bg-[#1C1C1C] pt-24 text-[#F5F5F5]">
         <div className="absolute inset-0">
           <Image
+            quality={90}
             src="/images/backdrops/04-royal-grandeur.jpg"
             alt="Air Studios Rental Space main shooting bay in Salem"
             fill
@@ -75,19 +85,31 @@ export default function HomePage() {
 
         <div className="relative z-10 mx-auto my-auto w-full max-w-7xl px-5 py-14 sm:px-8 lg:px-12">
           <p className="font-tech text-[11px] uppercase tracking-[0.2em] text-[#C0C0C0]">
-            {STUDIO_INFO.locationShort} &nbsp;//&nbsp; 46 C MARAVENARI MAIN ROAD
+            {STUDIO_INFO.locationShort} &nbsp;//&nbsp; NO 46/B MARAVANERI MAIN RD
           </p>
 
-          <h1 className="font-editorial mt-5 max-w-4xl text-[2.75rem] font-bold uppercase leading-[0.98] tracking-[-0.03em] text-[#F5F5F5] sm:text-6xl lg:text-[4.75rem]">
-            Make Every
+          <h1 className="font-editorial mt-5 max-w-4xl text-[2.5rem] font-bold uppercase leading-[0.98] tracking-[-0.03em] text-[#F5F5F5] sm:text-6xl lg:text-[4.5rem]">
+            Your Story.
             <br />
-            Frame Count<span className="text-[#E10600]">.</span>
+            Our Space.
+            <br />
+            Endless Possibilities<span className="text-[#E10600]">.</span>
           </h1>
 
-          <p className="mt-6 max-w-lg text-base leading-relaxed text-[#C0C0C0] sm:text-lg">
-            A private creative rental studio for photographers, creators, and
-            production teams in Salem—built with thirteen curated backdrops,
-            props, and podcast setups.
+          <p className="font-tech mt-6 text-xs uppercase tracking-[0.18em] text-[#F5F5F5] sm:text-sm">
+            Creative Studio Rental Space for Every Kind of Shoot
+          </p>
+
+          <p className="mt-4 max-w-xl text-base leading-relaxed text-[#C0C0C0] sm:text-lg">
+            Your ideas deserve more than just a space, they deserve the
+            perfect setting.{" "}
+            <strong className="font-semibold text-[#F5F5F5]">
+              Air Studios Rental Space
+            </strong>{" "}
+            brings together stunning backdrops, thoughtfully curated props, and
+            versatile podcast setups for photoshoots, engaging content, and
+            professional productions. Every detail is designed to inspire
+            creativity and bring your vision to life.
           </p>
 
           <div className="mt-9 flex flex-wrap items-center gap-4">
@@ -113,9 +135,18 @@ export default function HomePage() {
 
         {/* Bottom Metadata Strip */}
         <div className="relative z-10 border-t border-[#474746]/80 bg-[#1C1C1C]/80">
-          <div className="font-tech mx-auto flex max-w-7xl flex-col justify-between gap-2 px-5 py-4 text-[11px] uppercase tracking-[0.16em] text-[#C0C0C0] sm:flex-row sm:items-center sm:px-8 lg:px-12">
-            <span>{STUDIO_INFO.tagline}</span>
-            <span>13 Backdrops · Podcast Setups · 24/7 Advertised</span>
+          <div className="font-tech mx-auto flex max-w-7xl flex-col gap-3 px-5 py-4 text-[11px] uppercase tracking-[0.16em] text-[#C0C0C0] sm:px-8 lg:flex-row lg:items-center lg:justify-between lg:px-12">
+            <span className="font-semibold text-[#F5F5F5]">
+              Come In. Create Something<span className="text-[#E10600]">.</span>
+            </span>
+            <ul className="flex flex-wrap gap-x-5 gap-y-2">
+              {STUDIO_FEATURES.map((feature) => (
+                <li key={feature} className="flex items-center gap-2">
+                  <span className="h-1 w-1 bg-[#E10600]" />
+                  {feature}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
@@ -126,11 +157,17 @@ export default function HomePage() {
           <div className="flex flex-col justify-between gap-4 border-b border-[#474746] pb-6 sm:flex-row sm:items-end">
             <div>
               <p className="font-tech text-[11px] uppercase tracking-[0.18em] text-[#E10600]">
-                Featured Backdrops
+                Premium Studio Backdrops
               </p>
               <h2 className="font-editorial mt-2 text-3xl font-bold uppercase tracking-[-0.02em] text-[#F5F5F5] sm:text-4xl">
-                Curated Shooting Bays
+                Pick Your Perfect Setting
               </h2>
+              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#C0C0C0] sm:text-base">
+                Explore a variety of beautifully designed backdrops and
+                creative studio setups, perfect for photoshoots, reels, product
+                shoots, podcasts, brand campaigns and content creation. Find
+                the perfect setting for every creative idea.
+              </p>
             </div>
             <Link
               href="/backdrops"
@@ -149,6 +186,7 @@ export default function HomePage() {
             >
               <div className="relative aspect-[4/4.2] overflow-hidden border border-[#474746] bg-[#1C1C1C]">
                 <Image
+                  quality={90}
                   src={FEATURED_BACKDROPS[0].src}
                   alt={FEATURED_BACKDROPS[0].alt}
                   fill
@@ -176,6 +214,7 @@ export default function HomePage() {
                 >
                   <div className="relative aspect-[16/10] overflow-hidden border border-[#474746] bg-[#1C1C1C]">
                     <Image
+                      quality={90}
                       src={item.src}
                       alt={item.alt}
                       fill
@@ -204,17 +243,18 @@ export default function HomePage() {
           <div className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
             <div className="lg:col-span-6">
               <p className="font-tech text-[11px] uppercase tracking-[0.18em] text-[#E10600]">
-                The Creative Space
+                The Podcast Experience
               </p>
               <h2 className="font-editorial mt-3 text-3xl font-bold uppercase leading-[1.05] tracking-[-0.02em] text-[#F5F5F5] sm:text-5xl">
-                Built for Serious
+                Where Every Conversation
                 <br />
-                Visual Storytelling<span className="text-[#E10600]">.</span>
+                Finds Its Voice<span className="text-[#E10600]">.</span>
               </h2>
               <p className="mt-5 max-w-md text-sm leading-relaxed text-[#C0C0C0] sm:text-base">
-                Step into a climate-controlled, ready-to-shoot floor with
-                curated props, studio lighting, dressing room, and dedicated
-                podcast configurations.
+                A thoughtfully designed podcast space with professional
+                lighting, comfortable seating, quality acoustics and dedicated
+                recording arrangements. Everything you need to turn meaningful
+                conversations into compelling content.
               </p>
 
               <div className="mt-8 border-t border-[#474746]">
@@ -251,6 +291,7 @@ export default function HomePage() {
               >
                 <div className="relative aspect-[16/10] overflow-hidden border border-[#474746] bg-[#2A2A2A]">
                   <Image
+                    quality={90}
                     src="/images/podcast/09-tree-duo-lounge.jpg"
                     alt="Air Studios podcast and interview lounge setup"
                     fill
@@ -263,6 +304,7 @@ export default function HomePage() {
               <Link href="/props" className="group block sm:col-span-7">
                 <div className="relative aspect-[16/10] overflow-hidden border border-[#474746] bg-[#2A2A2A]">
                   <Image
+                    quality={90}
                     src="/images/props/08-chair-and-plant.jpg"
                     alt="Studio chair and brass planter under window light"
                     fill
@@ -278,7 +320,7 @@ export default function HomePage() {
                 </p>
                 <div>
                   <p className="text-xs leading-relaxed text-[#C0C0C0]">
-                    46 C, Maravenari Main Road, Salem - 7
+                    No 46/B, Maravaneri Main Rd, Maravaneri, Salem - 636007
                   </p>
                   <a
                     href={STUDIO_INFO.phoneHref}
@@ -302,8 +344,12 @@ export default function HomePage() {
               Ready to Shoot
             </p>
             <h2 className="font-editorial mt-2 text-3xl font-bold uppercase tracking-[-0.02em] text-[#F5F5F5] sm:text-4xl">
-              Bring Your Next Shoot to Air Studios.
+              Got The Idea? We&apos;ve Got The Space.
             </h2>
+            <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#C0C0C0] sm:text-base">
+              Your next creative session deserves the right setting. Choose
+              your date, secure your slot and bring your vision to life.
+            </p>
           </div>
           <div className="flex flex-wrap items-center gap-4">
             <a
@@ -312,7 +358,7 @@ export default function HomePage() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 bg-[#E10600] px-7 py-4 text-xs font-semibold uppercase tracking-[0.15em] text-white transition-colors hover:bg-[#B80500]"
             >
-              <span>Book Your Slot</span>
+              <span>Reserve Your Studio Slot</span>
               <ArrowUpRight className="h-4 w-4" />
             </a>
             <Link
