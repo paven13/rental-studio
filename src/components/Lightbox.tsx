@@ -64,6 +64,7 @@ export function Lightbox({
 
   return (
     <div
+      data-lenis-prevent
       role="dialog"
       aria-modal="true"
       aria-label={current.title}
@@ -122,12 +123,8 @@ export function Lightbox({
         {/* Details Panel */}
         <div className="flex w-full flex-col justify-between border-t border-[#474746] p-6 sm:p-8 lg:w-80 lg:border-l lg:border-t-0">
           <div>
-            <div className="font-tech flex items-center justify-between pr-12 text-[11px] uppercase tracking-[0.16em] text-[#C0C0C0]">
+            <div className="font-tech pr-12 text-[11px] uppercase tracking-[0.16em] text-[#C0C0C0]">
               <span>{current.eyebrow ?? "Studio Frame"}</span>
-              <span>
-                {String(activeIndex + 1).padStart(2, "0")} /{" "}
-                {String(items.length).padStart(2, "0")}
-              </span>
             </div>
             <h3 className="font-editorial mt-4 text-3xl font-bold leading-tight text-[#F5F5F5]">
               {current.title}

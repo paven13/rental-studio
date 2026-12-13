@@ -17,14 +17,15 @@ export default function ContactPage() {
     <div className="bg-[#1C1C1C] pb-24 pt-24 text-[#F5F5F5] sm:pt-28">
       <div className="mx-auto max-w-7xl px-5 pt-8 sm:px-8 lg:px-12">
         <div className="border-b border-[#474746] pb-10">
-          <p className="font-tech text-[11px] uppercase tracking-[0.2em] text-[#E10600]">
-            LOCATION &amp; BOOKING // SALEM
-          </p>
-          <h1 className="font-editorial mt-3 text-4xl font-bold uppercase leading-[1.02] tracking-[-0.02em] sm:text-6xl lg:text-7xl">
-            The Stage Is Set.
-            <br />
-            Are You<span className="text-[#E10600]">?</span>
+          <h1 className="font-editorial text-4xl font-bold uppercase leading-[1.02] tracking-[-0.02em] sm:text-6xl lg:text-7xl">
+            Visit &amp; Book Your Slot<span className="text-[#E10600]">.</span>
           </h1>
+          <p className="font-tech mt-6 text-xs uppercase tracking-[0.18em] text-[#F5F5F5] sm:text-sm">
+            Let&apos;s Create Something Amazing
+          </p>
+          <p className="font-editorial mt-3 text-xl font-semibold uppercase tracking-[-0.01em] text-[#C0C0C0] sm:text-2xl">
+            The Stage Is Set. Are You?
+          </p>
         </div>
 
         <div className="mt-12 grid gap-12 lg:grid-cols-12">
@@ -113,9 +114,9 @@ export default function ContactPage() {
             </div>
           </div>
 
-          {/* Right: Direct WhatsApp Booking Panel */}
-          <div className="lg:col-span-6">
-            <div className="border border-[#474746] bg-[#2A2A2A] p-8 text-[#F5F5F5] sm:p-10">
+          {/* Right: Direct WhatsApp Booking Panel (first on phones) */}
+          <div className="order-first lg:order-none lg:col-span-6">
+            <div className="border border-[#474746] bg-[#2A2A2A] p-6 text-[#F5F5F5] sm:p-10">
               <p className="font-tech text-[11px] uppercase tracking-[0.2em] text-[#E10600]">
                 DIRECT BOOKING ENQUIRY
               </p>

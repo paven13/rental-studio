@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, ChevronDown, Phone } from "lucide-react";
@@ -185,15 +186,19 @@ export function Navbar() {
           {/* Brand Wordmark */}
           <Link
             href="/"
-            className="flex flex-col justify-center leading-none"
+            className="flex items-center"
             aria-label="Air Studios Rental Space Home"
           >
-            <span className="font-editorial text-lg font-bold tracking-[-0.02em] text-[#F5F5F5] sm:text-xl">
-              AIR STUDIOS
-            </span>
-            <span className="font-tech mt-1 text-[9px] uppercase tracking-[0.18em] text-[#C0C0C0]">
-              SALEM // RENTAL SPACE
-            </span>
+            <Image
+              src="/images/logo.png"
+              alt=""
+              width={864}
+              height={418}
+              loading="eager"
+              sizes="160px"
+              quality={90}
+              className="h-14 w-auto sm:h-[72px]"
+            />
           </Link>
 
           {/* Desktop Navigation */}
@@ -264,6 +269,7 @@ export function Navbar() {
         {mobileOpen && (
           <motion.div
             key="mobile-nav-backdrop"
+            data-lenis-prevent
             initial={{ opacity: 0 }}
             animate={{
               opacity: 1,
@@ -297,14 +303,18 @@ export function Navbar() {
                 <Link
                   href="/"
                   onClick={() => setMobileOpen(false)}
-                  className="flex flex-col justify-center leading-none"
+                  className="flex items-center"
+                  aria-label="Air Studios Rental Space Home"
                 >
-                  <span className="font-editorial text-lg font-bold tracking-[-0.02em]">
-                    AIR STUDIOS
-                  </span>
-                  <span className="font-tech mt-1 text-[9px] uppercase tracking-[0.18em] text-[#C0C0C0]">
-                    MARAVANERI, SALEM
-                  </span>
+                  <Image
+                    src="/images/logo.png"
+                    alt=""
+                    width={864}
+                    height={418}
+                    sizes="160px"
+                    quality={90}
+                    className="h-14 w-auto"
+                  />
                 </Link>
                 <button
                   type="button"
@@ -344,9 +354,6 @@ export function Navbar() {
                       >
                         <div className="flex items-baseline justify-between font-editorial text-2xl font-semibold tracking-[-0.01em] text-[#F5F5F5] sm:text-3xl">
                           <span>{route.label}</span>
-                          <span className="font-tech text-[10px] uppercase tracking-[0.18em] text-[#C0C0C0]">
-                            {String(idx + 1).padStart(2, "0")}
-                          </span>
                         </div>
                         <div className="mt-2 flex flex-col gap-1.5 border-l border-[#474746] pl-4">
                           {route.children.map((child) => {
@@ -402,9 +409,11 @@ export function Navbar() {
                         }`}
                       >
                         <span>{route.label}</span>
-                        <span className="font-tech text-[10px] uppercase tracking-[0.18em] text-[#C0C0C0]">
-                          {active ? "ACTIVE" : String(idx + 1).padStart(2, "0")}
-                        </span>
+                        {active && (
+                          <span className="font-tech text-[10px] uppercase tracking-[0.18em] text-[#C0C0C0]">
+                            ACTIVE
+                          </span>
+                        )}
                       </Link>
                     </motion.div>
                   );

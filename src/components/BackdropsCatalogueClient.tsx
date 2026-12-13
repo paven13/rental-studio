@@ -31,7 +31,7 @@ export function BackdropsCatalogueClient() {
     () =>
       filtered.map((b) => ({
         id: b.id,
-        title: `${b.number} — ${b.label}`,
+        title: b.label,
         subtitle: b.description,
         src: b.src,
         width: b.width,
@@ -49,7 +49,7 @@ export function BackdropsCatalogueClient() {
         <div
           role="tablist"
           aria-label="Filter backdrops by style"
-          className="flex flex-wrap gap-2"
+          className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap"
         >
           {CATEGORIES.map((category) => {
             const isActive = activeCategory === category;
@@ -73,12 +73,12 @@ export function BackdropsCatalogueClient() {
         </div>
 
         <p className="font-tech text-[11px] uppercase tracking-[0.16em] text-[#C0C0C0]/80">
-          SHOWING {String(filtered.length).padStart(2, "0")} {"//"} CLICK TO INSPECT
+          CLICK TO INSPECT
         </p>
       </div>
 
       {/* Minimal Photographic Grid */}
-      <div className="mt-12 grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-12">
+      <div className="mt-6 grid grid-cols-2 gap-x-3 gap-y-6 sm:mt-12 sm:gap-x-6 sm:gap-y-12 lg:grid-cols-12">
         {filtered.map((item, idx) => {
           const spanClass =
             activeCategory === "All"
@@ -91,8 +91,8 @@ export function BackdropsCatalogueClient() {
 
           const aspectClass =
             activeCategory === "All" && (idx % 5 === 0 || idx % 5 === 1)
-              ? "aspect-[4/3.6]"
-              : "aspect-[4/4.8]";
+              ? "aspect-[3/4] sm:aspect-[4/3.6]"
+              : "aspect-[3/4] sm:aspect-[4/4.8]";
 
           return (
             <article key={item.id} className={`${spanClass} group`}>
@@ -100,7 +100,7 @@ export function BackdropsCatalogueClient() {
                 type="button"
                 onClick={() => setLightboxIndex(idx)}
                 className="relative block w-full overflow-hidden border border-[#474746] bg-[#2A2A2A] text-left focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#E10600]"
-                aria-label={`View ${item.number} — ${item.label} in lightbox`}
+                aria-label={`View ${item.label} in lightbox`}
               >
                 <div className={`relative w-full overflow-hidden ${aspectClass}`}>
                   <Image
@@ -119,10 +119,10 @@ export function BackdropsCatalogueClient() {
 
               <div className="mt-3.5 flex flex-col gap-1 border-b border-[#474746]/80 pb-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
                 <div>
-                  <span className="font-tech text-[11px] uppercase tracking-[0.16em] text-[#C0C0C0]">
-                    {item.number} / {item.category}
+                  <span className="font-tech text-[9px] uppercase tracking-[0.12em] text-[#C0C0C0] sm:text-[11px] sm:tracking-[0.16em]">
+                    {item.category}
                   </span>
-                  <h2 className="font-editorial mt-0.5 text-2xl font-semibold uppercase tracking-[-0.01em] text-[#F5F5F5] group-hover:text-[#E10600]">
+                  <h2 className="font-editorial mt-0.5 text-sm font-semibold sm:text-2xl uppercase tracking-[-0.01em] text-[#F5F5F5] group-hover:text-[#E10600]">
                     {item.label}
                   </h2>
                 </div>

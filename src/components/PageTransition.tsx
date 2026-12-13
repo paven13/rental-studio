@@ -2,6 +2,7 @@
 
 import { useContext, useState } from "react";
 import { usePathname } from "next/navigation";
+import { useLenis } from "lenis/react";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import { LayoutRouterContext } from "next/dist/shared/lib/app-router-context.shared-runtime";
 
@@ -26,6 +27,7 @@ function FrozenRouter({ children }: { children: React.ReactNode }) {
 
 export function PageTransition({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const lenis = useLenis();
 
   return (
     <MotionConfig reducedMotion="user">
@@ -33,7 +35,8 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
         mode="wait"
         initial={false}
         onExitComplete={() => {
-          window.scrollTo({ top: 0, behavior: "instant" });
+          if (lenis) lenis.scrollTo(0, { immediate: true });
+          else window.scrollTo({ top: 0, behavior: "instant" });
         }}
       >
         <motion.div

@@ -22,7 +22,6 @@
 }
 
 html {
-  scroll-behavior: smooth;
   background-color: var(--bg-deep);
   color: var(--ink);
 }
@@ -43,9 +42,6 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
   *,
   *::before,
   *::after {

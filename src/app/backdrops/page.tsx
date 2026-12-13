@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
+import { ArrowUpRight } from "lucide-react";
+import { PageCta } from "@/components/PageCta";
 import { BackdropsCatalogueClient } from "@/components/BackdropsCatalogueClient";
+import { WHATSAPP_MESSAGES, getWhatsAppUrl } from "@/data/studioData";
 
 export const metadata: Metadata = {
   title: "Backdrop Collection",
   description:
-    "Browse all 13 creative photography backdrops at Air Studios Rental Space in Salem—floral, textured, draped, and minimal sweeps ready for your shoot.",
+    "Browse creative photography backdrops at Air Studios Rental Space in Salem—floral, textured, draped, and minimal sweeps ready for your shoot.",
 };
 
 export default function BackdropsPage() {
@@ -14,19 +17,37 @@ export default function BackdropsPage() {
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <p className="font-tech text-[11px] uppercase tracking-[0.2em] text-[#E10600]">
-              STUDIO CATALOGUE // 13 BACKDROPS
+              THE BACKDROP COLLECTION
             </p>
             <h1 className="font-editorial mt-3 text-4xl font-bold uppercase leading-[1.02] tracking-[-0.02em] text-[#F5F5F5] sm:text-6xl lg:text-7xl">
               Backdrops<span className="text-[#E10600]">.</span>
             </h1>
           </div>
-          <p className="text-sm leading-relaxed text-[#C0C0C0] sm:text-base lg:col-span-5">
-            Every backdrop photographed directly on our Salem studio floor.
-            Select any frame to inspect full-size or enquire for your slot.
-          </p>
+          <div className="lg:col-span-5">
+            <p className="text-sm leading-relaxed text-[#C0C0C0] sm:text-base">
+              One space, countless ways to create! From timeless elegance to
+              eye-catching setups, explore our unique backdrops, each offering a
+              fresh perspective for your next shoot. Find the setting that brings
+              your creative vision to life.
+            </p>
+            <a
+              href={getWhatsAppUrl(WHATSAPP_MESSAGES.backdrops)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-6 flex w-full items-center justify-center gap-2 bg-[#E10600] sm:inline-flex sm:w-auto px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.15em] text-white transition-colors hover:bg-[#B80500]"
+            >
+              <span>Enquire About Backdrops</span>
+              <ArrowUpRight className="h-4 w-4" />
+            </a>
+          </div>
         </div>
 
         <BackdropsCatalogueClient />
+
+        <PageCta
+          label="Let's Set Your Scene"
+          message={WHATSAPP_MESSAGES.photoshoot}
+        />
       </div>
     </div>
   );

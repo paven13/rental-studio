@@ -30,7 +30,7 @@ export function PodcastPortfolioClient() {
   return (
     <>
       {/* Wide Duo & Interview Configurations */}
-      <div className="mt-12 grid gap-8 lg:grid-cols-12">
+      <div className="mt-8 grid gap-3 sm:mt-12 sm:gap-8 lg:grid-cols-12">
         <div className="lg:col-span-7">
           <button
             type="button"
@@ -52,7 +52,7 @@ export function PodcastPortfolioClient() {
             <div className="flex items-center justify-between border-t border-[#C0C0C0]/15 px-6 py-5">
               <div>
                 <span className="text-[11px] uppercase tracking-[0.2em] text-[#C0C0C0]">
-                  01 · Two-Person Lounge
+                  Two-Person Lounge
                 </span>
                 <h2 className="font-editorial mt-1 text-2xl text-[#F2F2F2] sm:text-3xl">
                   {wideSetups[0].title}
@@ -61,12 +61,12 @@ export function PodcastPortfolioClient() {
                   {wideSetups[0].subtitle}
                 </p>
               </div>
-              <Expand className="h-4 w-4 shrink-0 text-[#C0C0C0]" />
+              <Expand className="hidden h-4 w-4 shrink-0 text-[#C0C0C0] sm:block" />
             </div>
           </button>
         </div>
 
-        <div className="flex flex-col gap-8 lg:col-span-5">
+        <div className="grid grid-cols-2 gap-3 sm:flex sm:flex-col sm:gap-8 lg:col-span-5">
           {wideSetups.slice(1).map((item, idx) => (
             <button
               key={item.id}
@@ -75,7 +75,7 @@ export function PodcastPortfolioClient() {
               className="group block w-full overflow-hidden border border-[#C0C0C0]/18 bg-[#222222] text-left"
               aria-label={`View ${item.title}`}
             >
-              <div className="relative aspect-[16/9] w-full overflow-hidden">
+              <div className="relative aspect-square sm:aspect-[16/9] w-full overflow-hidden">
                 <Image
                   quality={90}
                   src={item.src}
@@ -85,16 +85,16 @@ export function PodcastPortfolioClient() {
                   className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                 />
               </div>
-              <div className="flex items-center justify-between border-t border-[#C0C0C0]/15 px-5 py-4">
+              <div className="flex items-center justify-between border-t border-[#C0C0C0]/15 px-3 py-3 sm:px-5 sm:py-4">
                 <div>
                   <span className="text-[11px] uppercase tracking-[0.2em] text-[#C0C0C0]">
-                    0{idx + 2} · Duo Setup
+                    Duo Setup
                   </span>
-                  <h2 className="font-editorial mt-0.5 text-2xl text-[#F2F2F2]">
+                  <h2 className="font-editorial mt-0.5 text-sm text-[#F2F2F2] sm:text-2xl">
                     {item.title}
                   </h2>
                 </div>
-                <Expand className="h-4 w-4 shrink-0 text-[#C0C0C0]" />
+                <Expand className="hidden h-4 w-4 shrink-0 text-[#C0C0C0] sm:block" />
               </div>
             </button>
           ))}
@@ -102,7 +102,7 @@ export function PodcastPortfolioClient() {
       </div>
 
       {/* Solo Host, Boom Arm & Gobo Lighting Configurations */}
-      <div className="mt-16 border-t border-[#C0C0C0]/18 pt-12">
+      <div className="mt-10 border-t border-[#C0C0C0]/18 pt-8 sm:mt-16 sm:pt-12">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <p className="text-xs font-medium uppercase tracking-[0.22em] text-[#C0C0C0]">
@@ -117,7 +117,7 @@ export function PodcastPortfolioClient() {
           </p>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-12">
+        <div className="mt-6 grid grid-cols-2 gap-x-3 gap-y-6 sm:mt-10 sm:gap-8 lg:grid-cols-12">
           {soloSetups.map((item, idx) => {
             const spanClass =
               idx % 3 === 0 ? "lg:col-span-5" : idx % 3 === 1 ? "lg:col-span-4" : "lg:col-span-3";
@@ -126,7 +126,7 @@ export function PodcastPortfolioClient() {
                 key={item.id}
                 type="button"
                 onClick={() => setLightboxIndex(idx + 3)}
-                className={`${spanClass} group block w-full text-left`}
+                className={`${spanClass} group block w-full self-start text-left sm:self-auto`}
                 aria-label={`View ${item.title}`}
               >
                 <div className="relative aspect-[4/5] w-full overflow-hidden border border-[#C0C0C0]/18 bg-[#1D1D1D]">
@@ -142,10 +142,10 @@ export function PodcastPortfolioClient() {
                     <Expand className="h-3.5 w-3.5" />
                   </span>
                 </div>
-                <h3 className="font-editorial mt-3 text-2xl text-[#F2F2F2] group-hover:text-[#C0C0C0]">
+                <h3 className="font-editorial mt-2 text-sm text-[#F2F2F2] sm:mt-3 sm:text-2xl group-hover:text-[#C0C0C0]">
                   {item.title}
                 </h3>
-                <p className="mt-1 text-xs leading-relaxed text-[#C0C0C0]/85">
+                <p className="mt-1 hidden text-xs leading-relaxed text-[#C0C0C0]/85 sm:block">
                   {item.subtitle}
                 </p>
               </button>

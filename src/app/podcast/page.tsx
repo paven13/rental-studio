@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
 import { WHATSAPP_MESSAGES, getWhatsAppUrl } from "@/data/studioData";
+import { PageCta } from "@/components/PageCta";
 import { PodcastPortfolioClient } from "@/components/PodcastPortfolioClient";
 
 export const metadata: Metadata = {
@@ -16,20 +17,21 @@ export default function PodcastPage() {
         <div className="grid gap-8 border-b border-[#474746] pb-10 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <p className="font-tech text-[11px] uppercase tracking-[0.2em] text-[#E10600]">
-              PODCAST &amp; RECORDING // 13 CONFIGURATIONS
+              PODCAST CORNERS // WHERE IDEAS FIND THEIR VOICE
             </p>
             <h1 className="font-editorial mt-3 text-4xl font-bold uppercase leading-[1.02] tracking-[-0.02em] text-[#F5F5F5] sm:text-6xl lg:text-7xl">
-              Your Voice.
+              Set the Scene.
               <br />
-              Your Setting<span className="text-[#E10600]">.</span>
+              Start the Conversation<span className="text-[#E10600]">.</span>
             </h1>
           </div>
 
           <div className="lg:col-span-5">
             <p className="text-sm leading-relaxed text-[#C0C0C0] sm:text-base">
-              Thirteen visual configurations for podcasts, interviews, and
-              talking-head productions—featuring varied seating, colourful
-              backdrops, gobo shadow lighting, and boom-arm setups.
+              From one-on-one conversations to solo podcasts and engaging
+              interviews, find a setup that brings your voice to life. Explore
+              vibrant backdrops, statement seating, creative shadow lighting and
+              thoughtfully arranged recording spaces.
             </p>
             <p className="font-tech mt-3 text-[11px] uppercase tracking-[0.12em] text-[#C0C0C0]/75">
               Confirm specific microphone &amp; recording requirements when
@@ -39,7 +41,7 @@ export default function PodcastPage() {
               href={getWhatsAppUrl(WHATSAPP_MESSAGES.podcast)}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-6 inline-flex items-center gap-2 bg-[#E10600] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.15em] text-white transition-colors hover:bg-[#B80500]"
+              className="mt-6 flex w-full items-center justify-center gap-2 bg-[#E10600] sm:inline-flex sm:w-auto px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.15em] text-white transition-colors hover:bg-[#B80500]"
             >
               <span>Enquire About Podcast Setups</span>
               <ArrowUpRight className="h-4 w-4" />
@@ -48,6 +50,11 @@ export default function PodcastPage() {
         </div>
 
         <PodcastPortfolioClient />
+
+        <PageCta
+          label="Lights On. Mics Ready. Let's Talk."
+          message={WHATSAPP_MESSAGES.podcast}
+        />
       </div>
     </div>
   );

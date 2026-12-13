@@ -4,6 +4,7 @@ import "./globals.css";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { PageTransition } from "@/components/PageTransition";
+import { SmoothScroll } from "@/components/SmoothScroll";
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-display",
@@ -54,6 +55,7 @@ export default function RootLayout({
       className={`${spaceGrotesk.variable} ${instrumentSans.variable} ${spaceMono.variable} antialiased`}
     >
       <body className="flex min-h-screen flex-col bg-[#1C1C1C] font-sans text-[#F5F5F5]">
+        <SmoothScroll />
         <Navbar />
         <main className="flex-1">
           <PageTransition>{children}</PageTransition>

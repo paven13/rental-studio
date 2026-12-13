@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import { PageCta } from "@/components/PageCta";
 import { GalleryPortfolioClient } from "@/components/GalleryPortfolioClient";
+import { WHATSAPP_MESSAGES } from "@/data/studioData";
 
 export const metadata: Metadata = {
   title: "Studio Gallery",
@@ -14,11 +16,18 @@ export default function GalleryPage() {
         <div className="flex flex-col justify-between gap-4 border-b border-[#474746] pb-8 sm:flex-row sm:items-end">
           <div>
             <p className="font-tech text-[11px] uppercase tracking-[0.2em] text-[#E10600]">
-              VISUAL ARCHIVE // AIR STUDIOS
+              GALLERY
             </p>
-            <h1 className="font-editorial mt-3 text-4xl font-bold uppercase leading-[1.02] tracking-[-0.02em] sm:text-6xl lg:text-7xl">
-              Gallery<span className="text-[#E10600]">.</span>
+            <h1 className="font-editorial mt-3 max-w-3xl text-4xl font-bold uppercase leading-[1.02] tracking-[-0.02em] sm:text-6xl">
+              The Space. The Setups. The Stories<span className="text-[#E10600]">.</span>
             </h1>
+            <p className="mt-5 max-w-2xl text-sm leading-relaxed text-[#C0C0C0] sm:text-base">
+              Every frame has a story. Every backdrop has a personality. From
+              elegant corners to picture-perfect setups, explore the backdrops
+              and props that make your ideas come alive. Which setup would you
+              choose for your next shoot? Take a look around and find your
+              favourite at AIR Studios Rental Space!
+            </p>
           </div>
           <p className="font-tech text-[11px] uppercase tracking-[0.16em] text-[#C0C0C0]/80">
             SELECT ANY PHOTOGRAPH TO INSPECT
@@ -26,6 +35,12 @@ export default function GalleryPage() {
         </div>
 
         <GalleryPortfolioClient />
+
+        <PageCta
+          text="The backdrop caught your eye? Now let's get your shoot on the calendar."
+          label="Lock My Shoot Date"
+          message={WHATSAPP_MESSAGES.photoshoot}
+        />
       </div>
     </div>
   );

@@ -203,23 +203,28 @@ const GALLERY_FRAMES: (LightboxItem & {
   },
 ];
 
+// Phones: the 16/10 frames run full width, everything else pairs up as squares.
+const PHONE_ASPECT: Record<string, string> = {
+  "aspect-[16/10]": "aspect-[16/10]",
+  "aspect-[8/7]": "aspect-square sm:aspect-[8/7]",
+  "aspect-[4/4.8]": "aspect-square sm:aspect-[4/4.8]",
+  "aspect-[16/11]": "aspect-square sm:aspect-[16/11]",
+};
+
 export function GalleryPortfolioClient() {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   return (
     <>
       {GALLERY_GROUPS.map((group) => (
-        <section key={group} className="mt-14 first:mt-12">
+        <section key={group} className="mt-10 first:mt-8 sm:mt-14 sm:first:mt-12">
           <div className="flex items-baseline justify-between border-b border-[#474746] pb-4">
             <h2 className="font-editorial text-2xl font-bold uppercase tracking-[-0.01em] text-[#F5F5F5] sm:text-3xl">
               {group}
               <span className="text-[#E10600]">.</span>
             </h2>
-            <span className="font-tech text-[11px] uppercase tracking-[0.16em] text-[#C0C0C0]/80">
-              {GALLERY_FRAMES.filter((f) => f.group === group).length} Frames
-            </span>
           </div>
-          <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-12">
+          <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-12">
             {GALLERY_FRAMES.map((item, idx) =>
               item.group !== group ? null : (
                 <button
@@ -227,9 +232,9 @@ export function GalleryPortfolioClient() {
                   type="button"
                   onClick={() => setLightboxIndex(idx)}
                   aria-label={`Open ${item.title} in gallery lightbox`}
-                  className={`${item.span} group relative overflow-hidden border border-[#C0C0C0]/15 bg-[#222222] text-left`}
+                  className={`${item.span} ${item.aspect === "aspect-[16/10]" ? "col-span-2 sm:col-span-1" : ""} group relative overflow-hidden border border-[#C0C0C0]/15 bg-[#222222] text-left`}
                 >
-                  <div className={`relative w-full overflow-hidden ${item.aspect}`}>
+                  <div className={`relative w-full overflow-hidden ${PHONE_ASPECT[item.aspect]}`}>
                     <Image
                       quality={90}
                       src={item.src}

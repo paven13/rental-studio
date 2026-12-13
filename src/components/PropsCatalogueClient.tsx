@@ -48,9 +48,9 @@ export function PropsCatalogueClient() {
               className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
             />
           </div>
-          <div className="flex items-center justify-between px-6 py-4">
+          <div className="flex items-center justify-between px-4 py-4 sm:px-6">
             <div>
-              <h2 className="font-editorial text-2xl text-[#F2F2F2] sm:text-3xl">
+              <h2 className="font-editorial text-lg text-[#F2F2F2] sm:text-3xl">
                 {anchorPair[0].title}
               </h2>
               <p className="mt-1 text-xs text-[#C0C0C0]/85">
@@ -77,9 +77,9 @@ export function PropsCatalogueClient() {
               className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
             />
           </div>
-          <div className="flex items-center justify-between px-6 py-4">
+          <div className="flex items-center justify-between px-4 py-4 sm:px-6">
             <div>
-              <h2 className="font-editorial text-2xl text-[#F2F2F2]">
+              <h2 className="font-editorial text-lg text-[#F2F2F2] sm:text-2xl">
                 {anchorPair[1].title}
               </h2>
               <p className="mt-1 text-xs text-[#C0C0C0]/85">
@@ -92,7 +92,7 @@ export function PropsCatalogueClient() {
       </div>
 
       {/* Individual Props & Accessories */}
-      <div className="mt-14 grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-3 lg:grid-cols-12">
+      <div className="mt-14 grid grid-cols-2 gap-x-3 gap-y-6 sm:gap-x-5 sm:gap-y-10 sm:grid-cols-3 lg:grid-cols-12">
         {restProps.map((prop, idx) => {
           const isWide = prop.id === "prop-10";
           const colClass = isWide
@@ -103,12 +103,12 @@ export function PropsCatalogueClient() {
               key={prop.id}
               type="button"
               onClick={() => setLightboxIndex(idx + 2)}
-              className={`${colClass} group block w-full text-left`}
+              className={`${colClass} group block w-full self-start text-left sm:self-auto`}
               aria-label={`View ${prop.title}`}
             >
               <div
                 className={`relative w-full overflow-hidden border border-[#C0C0C0]/15 bg-[#2A2A2A] ${
-                  isWide ? "aspect-[16/10]" : "aspect-[3/4.6]"
+                  isWide ? "aspect-[16/10]" : "aspect-[3/4] sm:aspect-[3/4.6]"
                 }`}
               >
                 <Image
@@ -127,10 +127,10 @@ export function PropsCatalogueClient() {
                   <Expand className="h-3.5 w-3.5" />
                 </span>
               </div>
-              <h3 className="font-editorial mt-3 text-xl font-medium text-[#F2F2F2] group-hover:text-[#E10600]">
+              <h3 className="font-editorial mt-2 text-sm font-medium sm:mt-3 sm:text-xl text-[#F2F2F2] group-hover:text-[#E10600]">
                 {prop.title}
               </h3>
-              <p className="mt-1 text-xs leading-relaxed text-[#C0C0C0]/85">
+              <p className="mt-1 hidden text-xs leading-relaxed text-[#C0C0C0]/85 sm:block">
                 {prop.subtitle}
               </p>
             </button>

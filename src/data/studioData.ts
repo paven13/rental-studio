@@ -32,6 +32,10 @@ export const WHATSAPP_MESSAGES = {
     "Hi Air Studios! I'd like to enquire about your podcast and content creation setups. Could you share available slots and setup details?",
   photoshoot:
     "Hi Air Studios! I'm planning a photoshoot and would love to know your available slots and studio details.",
+  props:
+    "Hi Air Studios! I'd like to enquire about your props and furniture. Could you share what's available and the rental details?",
+  backdrops:
+    "Hi Air Studios! I'd like to enquire about your backdrops. Could you share what's available and the rental details?",
   backdrop: (label: string) =>
     `Hi Air Studios! I'm interested in booking a shoot with the "${label}" backdrop. Could you share available slots and details?`,
 } as const;
@@ -44,7 +48,6 @@ export type BackdropCategory =
 
 export interface BackdropItem {
   id: string;
-  number: string;
   label: string;
   category: Exclude<BackdropCategory, "All">;
   description: string;
@@ -57,7 +60,6 @@ export interface BackdropItem {
 export const BACKDROPS: BackdropItem[] = [
   {
     id: "floral-stories",
-    number: "01",
     label: "Floral Stories",
     category: "Floral & Botanical",
     description:
@@ -69,7 +71,6 @@ export const BACKDROPS: BackdropItem[] = [
   },
   {
     id: "crimson-mood",
-    number: "02",
     label: "Crimson Mood",
     category: "Textured & Minimal",
     description:
@@ -81,7 +82,6 @@ export const BACKDROPS: BackdropItem[] = [
   },
   {
     id: "nature-within",
-    number: "03",
     label: "Nature Within",
     category: "Floral & Botanical",
     description:
@@ -93,7 +93,6 @@ export const BACKDROPS: BackdropItem[] = [
   },
   {
     id: "royal-grandeur",
-    number: "04",
     label: "Royal Grandeur",
     category: "Drapes & Architectural",
     description:
@@ -105,7 +104,6 @@ export const BACKDROPS: BackdropItem[] = [
   },
   {
     id: "traditional-elegance",
-    number: "05",
     label: "Traditional Elegance",
     category: "Floral & Botanical",
     description:
@@ -117,7 +115,6 @@ export const BACKDROPS: BackdropItem[] = [
   },
   {
     id: "floral-romance",
-    number: "06",
     label: "Floral Romance",
     category: "Floral & Botanical",
     description:
@@ -129,7 +126,6 @@ export const BACKDROPS: BackdropItem[] = [
   },
   {
     id: "monochrome-texture",
-    number: "07",
     label: "Monochrome Texture",
     category: "Textured & Minimal",
     description:
@@ -141,7 +137,6 @@ export const BACKDROPS: BackdropItem[] = [
   },
   {
     id: "warm-minimalism",
-    number: "08",
     label: "Warm Minimalism",
     category: "Textured & Minimal",
     description:
@@ -153,7 +148,6 @@ export const BACKDROPS: BackdropItem[] = [
   },
   {
     id: "midnight-blue",
-    number: "09",
     label: "Midnight Blue",
     category: "Textured & Minimal",
     description:
@@ -165,7 +159,6 @@ export const BACKDROPS: BackdropItem[] = [
   },
   {
     id: "teal-expressions",
-    number: "10",
     label: "Teal Expressions",
     category: "Textured & Minimal",
     description:
@@ -177,7 +170,6 @@ export const BACKDROPS: BackdropItem[] = [
   },
   {
     id: "earth-tones",
-    number: "11",
     label: "Earth Tones",
     category: "Textured & Minimal",
     description:
@@ -189,7 +181,6 @@ export const BACKDROPS: BackdropItem[] = [
   },
   {
     id: "golden-drapes",
-    number: "12",
     label: "Golden Drapes",
     category: "Drapes & Architectural",
     description:
@@ -201,7 +192,6 @@ export const BACKDROPS: BackdropItem[] = [
   },
   {
     id: "abstract-stories",
-    number: "13",
     label: "Abstract Stories",
     category: "Drapes & Architectural",
     description:
@@ -484,91 +474,126 @@ export const PROPS_COLLECTION: StudioPhoto[] = [
 
 export const USE_CASES = [
   {
-    title: "Portrait Photography",
+    title: "Photoshoots",
     description:
-      "Controlled lighting and thirteen distinct backdrops for expressive individual and couple portraits.",
+      "Creative backdrops and professional lighting for portraits, couples, and lifestyle photography.",
   },
   {
-    title: "Model Portfolios",
+    title: "Podcast Shoots",
     description:
-      "Versatile textures, dramatic drapes, and clean minimal walls to build multi-look agency books.",
+      "Comfortable seating and dedicated setups for podcasts and interviews.",
   },
   {
-    title: "Product Photography",
+    title: "Reels Shoots",
     description:
-      "Clean surfaces, curated props, and textured canvases tailored for commercial tabletop and lifestyle shoots.",
+      "Creative backgrounds and lighting for engaging social media videos.",
   },
   {
-    title: "Brand Campaigns",
+    title: "Brand Shoots",
     description:
-      "Cohesive visual environments for fashion lookbooks, seasonal launches, and advertising productions.",
+      "Versatile studio setups for brand promotions, launches, and campaigns.",
   },
   {
-    title: "Reels & Social Content",
+    title: "Product Shoots",
     description:
-      "Ready-to-shoot corners with gobo shadows and colour-rich walls designed for vertical video.",
+      "Curated props, backdrops, and lighting for attractive product photography.",
   },
   {
-    title: "Podcasts & Interviews",
+    title: "Makeup Shoots",
     description:
-      "Multiple seating arrangements and atmospheric backdrops for solo hosts and two-person conversations.",
+      "Well-lit setups for makeup artists, beauty portfolios, and tutorials.",
   },
   {
-    title: "YouTube Productions",
+    title: "Advertising Shoots",
     description:
-      "Spacious, air-conditioned framing with adaptable furniture for long-form video creators.",
+      "Flexible studio spaces for commercial advertisements and promotional content.",
   },
   {
-    title: "Short Films",
+    title: "Portfolio Shoots",
     description:
-      "Quiet, private interior space with flexible props and lighting for narrative indoor scenes.",
+      "Professional setups for building impressive photography and creative portfolios.",
+  },
+  {
+    title: "Model Shoots",
+    description:
+      "Multiple backdrops and lighting styles for model portfolios and fashion shoots.",
+  },
+  {
+    title: "YouTube Video Shoots",
+    description:
+      "Ready-to-shoot spaces for YouTube videos, tutorials, and creator content.",
+  },
+  {
+    title: "Short Film Shoots",
+    description:
+      "Indoor creative spaces for short films and storytelling productions.",
   },
   {
     title: "Personal Branding",
     description:
-      "Polished, distraction-free settings for founders, artists, educators, and makeup shoots.",
+      "Professional settings for founders, creators, educators, and entrepreneurs.",
   },
 ] as const;
 
 export const FACILITIES = [
   {
-    title: "Professional Lighting",
+    title: "Professional Studio Setup",
     detail:
-      "Studio lighting and gobo shadow projections ready to shape mood and depth.",
+      "Fully equipped creative space for photography, videography, and content production.",
   },
   {
-    title: "Backdrop Arrangements",
+    title: "Creative Backdrops",
     detail:
-      "Thirteen curated backdrops spanning floral, textured, draped, and minimal themes.",
+      "Floral, textured, draped, minimal backdrops, and green mat setup.",
+  },
+  {
+    title: "Curated Props & Furniture",
+    detail:
+      "Versatile props, furniture, and decorative elements for creative setups.",
+  },
+  {
+    title: "Premium Lighting",
+    detail:
+      "Professional lighting and gobo projections for mood and depth.",
   },
   {
     title: "Makeup & Dressing Room",
     detail:
-      "Dedicated private prep space for wardrobe changes, hair, and makeup touch-ups.",
+      "Private space for wardrobe changes, hairstyling, and makeup touch-ups.",
+  },
+  {
+    title: "Ready-to-Shoot Space",
+    detail:
+      "Pre-arranged creative floor designed for hassle-free production.",
+  },
+  {
+    title: "24/7 Availability",
+    detail:
+      "Flexible studio access to accommodate different shooting schedules.",
+  },
+  {
+    title: "Wi-Fi Access",
+    detail:
+      "Wi-Fi available for internet browsing and quick file sharing.",
   },
   {
     title: "Air Conditioning",
     detail:
-      "Climate-controlled shooting floor to keep talent and gear comfortable.",
-  },
-  {
-    title: "Internet Access",
-    detail:
-      "On-site connectivity for client previews, tethering, and quick transfers.",
+      "Air-conditioned space for a comfortable shooting experience.",
   },
   {
     title: "Music System",
     detail:
-      "Built-in audio playback to set the right energy on set during shoots.",
+      "Built-in music system for audio playback during shoots.",
   },
   {
     title: "Power Backup",
     detail:
-      "Reliable backup power so lighting and production schedules stay uninterrupted.",
+      "Backup power support for uninterrupted shoots and lighting.",
   },
   {
-    title: "Ready-to-Shoot Environment",
+    title: "Spacious & Comfortable",
     detail:
-      "Spacious, pre-arranged floor with 24/7 availability advertised—confirm your preferred slot in advance.",
+      "Spacious studio with comfortable seating and setup.",
   },
 ] as const;
