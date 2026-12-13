@@ -37,7 +37,7 @@ export default function GalleryPage() {
         <GalleryPortfolioClient />
 
         <PageCta
-          text="The backdrop caught your eye? Now let's get your shoot on the calendar."
+          title="The backdrop caught your eye? Now let's get your shoot on the calendar."
           label="Lock My Shoot Date"
           message={WHATSAPP_MESSAGES.photoshoot}
         />

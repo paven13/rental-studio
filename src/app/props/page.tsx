@@ -45,7 +45,9 @@ export default function PropsPage() {
         <PropsCatalogueClient />
 
         <PageCta
-          label="Let's Make It Picture Perfect"
+          eyebrow="Picked your props?"
+          title="Let's Make It Picture Perfect."
+          label="Book Your Slot"
           message={WHATSAPP_MESSAGES.general}
         />
       </div>

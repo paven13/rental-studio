@@ -45,7 +45,9 @@ export default function BackdropsPage() {
         <BackdropsCatalogueClient />
 
         <PageCta
-          label="Let's Set Your Scene"
+          eyebrow="Found your backdrop?"
+          title="Let's Set Your Scene."
+          label="Book Your Slot"
           message={WHATSAPP_MESSAGES.photoshoot}
         />
       </div>

@@ -2,25 +2,28 @@ import { ArrowUpRight } from "lucide-react";
 import { getWhatsAppUrl } from "@/data/studioData";
 
 export function PageCta({
-  text,
+  eyebrow,
+  title,
   label,
   message,
 }: {
-  text?: string;
+  eyebrow?: string;
+  title: string;
   label: string;
   message: string;
 }) {
   return (
-    <div
-      className={`mt-12 flex sm:mt-16 flex-wrap items-center gap-6 border border-[#474746] bg-[#2A2A2A] p-6 sm:p-10 ${
-        text ? "justify-between" : "justify-center"
-      }`}
-    >
-      {text && (
-        <p className="font-editorial max-w-2xl text-xl font-bold uppercase tracking-[-0.01em] text-[#F5F5F5] sm:text-3xl">
-          {text}
+    <div className="mt-12 flex flex-wrap items-center justify-between gap-6 border border-[#474746] bg-[#2A2A2A] p-6 sm:mt-16 sm:p-10">
+      <div className="max-w-2xl">
+        {eyebrow && (
+          <p className="font-tech text-[11px] uppercase tracking-[0.2em] text-[#E10600]">
+            {eyebrow}
+          </p>
+        )}
+        <p className="font-editorial mt-2 text-xl font-bold uppercase tracking-[-0.01em] text-[#F5F5F5] sm:text-3xl">
+          {title}
         </p>
-      )}
+      </div>
       <a
         href={getWhatsAppUrl(message)}
         target="_blank"

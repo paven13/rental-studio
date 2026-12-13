@@ -52,7 +52,9 @@ export default function PodcastPage() {
         <PodcastPortfolioClient />
 
         <PageCta
-          label="Lights On. Mics Ready. Let's Talk."
+          eyebrow="Ready to record?"
+          title="Lights On. Mics Ready. Let's Talk."
+          label="Book Your Slot"
           message={WHATSAPP_MESSAGES.podcast}
         />
       </div>
