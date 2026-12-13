@@ -14,7 +14,8 @@ export const STUDIO_INFO = {
     "Your next creative idea deserves the perfect setting. Step into a premium studio space rental in Salem, designed for photoshoots, podcasts, brand campaigns and content creation. Your vision, our space, endless possibilities.",
   locationShort: "MARAVANERI, SALEM",
   links: {
-    googleMaps: "https://share.google/1t4dbIJE0eZ1m0Z3T",
+    googleMaps:
+      "https://www.google.com/maps/place/Air+Studios+Rental+Space/@11.6615165,78.1615311,17z/data=!3m1!4b1!4m6!3m5!1s0x3babf1d349ac7da7:0xd65613c312d1f32e!8m2!3d11.6615165!4d78.1615311!16s%2Fg%2F11zz7rhdyd",
     instagram: "https://www.instagram.com/airstudiosrentalspace/",
     facebook: "https://www.facebook.com/people/Air-Studios-Rental-Space/61593399814165",
     youtube: "https://www.youtube.com/@AirStudiosRentalSpace/",
