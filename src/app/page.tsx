@@ -1,7 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { TestimonialsSection } from "@/components/TestimonialsSection";
 import {
+  TESTIMONIALS,
   WHATSAPP_MESSAGES,
   getWhatsAppUrl,
 } from "@/data/studioData";
@@ -141,7 +143,7 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
           <div className="flex flex-col justify-between gap-4 border-b border-[#474746] pb-6 sm:flex-row sm:items-end">
             <div>
-              <p className="font-tech text-[11px] uppercase tracking-[0.18em] text-[#E10600]">
+              <p className="font-tech text-[13px] uppercase tracking-[0.18em] text-[#E10600]">
                 Premium Studio Backdrops
               </p>
               <h2 className="font-editorial mt-2 text-3xl font-bold uppercase tracking-[-0.02em] text-[#F5F5F5] sm:text-4xl">
@@ -221,7 +223,7 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
           <div className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
             <div className="lg:col-span-6">
-              <p className="font-tech text-[11px] uppercase tracking-[0.18em] text-[#E10600]">
+              <p className="font-tech text-[13px] uppercase tracking-[0.18em] text-[#E10600]">
                 The Podcast Experience
               </p>
               <h2 className="font-editorial mt-3 text-3xl font-bold uppercase leading-[1.05] tracking-[-0.02em] text-[#F5F5F5] sm:text-5xl">
@@ -290,12 +292,12 @@ export default function HomePage() {
                 </div>
               </Link>
 
-              <Link href="/props" className="group block sm:col-span-5">
+              <Link href="/podcast" className="group block sm:col-span-5">
                 <div className="relative aspect-square overflow-hidden border border-[#474746] bg-[#2A2A2A] sm:aspect-auto sm:h-full">
                   <Image
                     quality={90}
-                    src="/images/props/09-vintage-payphone.jpg"
-                    alt="Vintage yellow payphone prop at Air Studios"
+                    src="/images/podcast/06-crimson-duo-cane.jpg"
+                    alt="Crimson interview pairing podcast setup at Air Studios"
                     fill
                     sizes="(max-width: 640px) 100vw, 22vw"
                     className="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.02]"
@@ -307,11 +309,14 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. Closing Booking Strip */}
-      <section className="border-t border-[#474746] bg-[#2A2A2A] py-16 sm:py-20">
+      {/* 4. Client Testimony */}
+      <TestimonialsSection items={TESTIMONIALS.slice(0, 3)} bg="bg-[#2A2A2A]" />
+
+      {/* 5. Closing Booking Strip */}
+      <section className="border-t border-[#474746] bg-[#1C1C1C] py-16 sm:py-20">
         <div className="mx-auto flex max-w-7xl flex-col justify-between gap-8 px-5 sm:px-8 lg:flex-row lg:items-center lg:px-12">
           <div>
-            <p className="font-tech text-[11px] uppercase tracking-[0.18em] text-[#E10600]">
+            <p className="font-tech text-[13px] uppercase tracking-[0.18em] text-[#E10600]">
               Ready to Shoot
             </p>
             <h2 className="font-editorial mt-2 text-3xl font-bold uppercase tracking-[-0.02em] text-[#F5F5F5] sm:text-4xl">

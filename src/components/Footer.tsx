@@ -10,6 +10,7 @@ const FOOTER_ROUTES = [
   { label: "Podcast Setups", href: "/podcast" },
   { label: "Props & Furniture", href: "/props" },
   { label: "Gallery", href: "/gallery" },
+  { label: "Testimonials", href: "/testimonials" },
   { label: "Contact & Booking", href: "/contact" },
 ];
 
@@ -21,7 +22,7 @@ const SOCIAL_LINKS = [
 ];
 
 const HEADING =
-  "font-tech text-[11px] uppercase tracking-[0.18em] text-[#E10600]";
+  "font-tech text-[13px] uppercase tracking-[0.18em] text-[#E10600]";
 
 export function Footer() {
   return (

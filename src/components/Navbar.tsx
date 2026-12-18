@@ -28,6 +28,7 @@ const NAV_ITEMS: NavItem[] = [
     ],
   },
   { label: "Gallery", href: "/gallery" },
+  { label: "Testimonials", href: "/testimonials" },
   { label: "Contact", href: "/contact" },
 ];
 

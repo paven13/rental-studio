@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { ArrowUpRight, MapPin, Phone } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight, MapPin, Phone } from "lucide-react";
 import {
   STUDIO_INFO,
   WHATSAPP_MESSAGES,
@@ -23,16 +24,13 @@ export default function ContactPage() {
           <p className="font-tech mt-6 text-xs uppercase tracking-[0.18em] text-[#F5F5F5] sm:text-sm">
             Let&apos;s Create Something Amazing
           </p>
-          <p className="font-editorial mt-3 text-xl font-semibold uppercase tracking-[-0.01em] text-[#C0C0C0] sm:text-2xl">
-            The Stage Is Set. Are You?
-          </p>
         </div>
 
         <div className="mt-12 grid gap-12 lg:grid-cols-12">
           {/* Left: Address & Direct Channels */}
           <div className="space-y-10 lg:col-span-6">
             <div className="border-l-2 border-[#E10600] pl-6">
-              <p className="font-tech text-[11px] uppercase tracking-[0.18em] text-[#E10600]">
+              <p className="font-tech text-[13px] uppercase tracking-[0.18em] text-[#E10600]">
                 Studio Address
               </p>
               <p className="font-editorial mt-2 text-2xl font-bold uppercase tracking-[-0.01em] text-[#F5F5F5] sm:text-3xl">
@@ -117,8 +115,8 @@ export default function ContactPage() {
           {/* Right: Direct WhatsApp Booking Panel (first on phones) */}
           <div className="order-first lg:order-none lg:col-span-6">
             <div className="border border-[#474746] bg-[#2A2A2A] p-6 text-[#F5F5F5] sm:p-10">
-              <p className="font-tech text-[11px] uppercase tracking-[0.2em] text-[#E10600]">
-                DIRECT BOOKING ENQUIRY
+              <p className="font-tech text-[13px] uppercase tracking-[0.2em] text-[#E10600]">
+                The Stage Is Set. Are You?
               </p>
               <h2 className="font-editorial mt-3 text-3xl font-bold uppercase leading-tight text-[#F5F5F5] sm:text-4xl">
                 Pick Your Date. We&apos;ll Set The Scene
@@ -141,15 +139,13 @@ export default function ContactPage() {
                   <ArrowUpRight className="h-4 w-4" />
                 </a>
 
-                <a
-                  href={getWhatsAppUrl(WHATSAPP_MESSAGES.podcast)}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <Link
+                  href="/gallery"
                   className="flex w-full items-center justify-between border border-[#474746] bg-[#1C1C1C] px-6 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-[#F5F5F5] transition-colors hover:border-[#C0C0C0]"
                 >
-                  <span>Enquire About Podcast Setups</span>
-                  <ArrowUpRight className="h-4 w-4 text-[#E10600]" />
-                </a>
+                  <span>View Studio Collection</span>
+                  <ArrowRight className="h-4 w-4 text-[#E10600]" />
+                </Link>
 
                 <a
                   href={STUDIO_INFO.phoneHref}

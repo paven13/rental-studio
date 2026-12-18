@@ -16,7 +16,7 @@ export default function PodcastPage() {
       <div className="mx-auto max-w-7xl px-5 pt-8 sm:px-8 lg:px-12">
         <div className="grid gap-8 border-b border-[#474746] pb-10 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <p className="font-tech text-[11px] uppercase tracking-[0.2em] text-[#E10600]">
+            <p className="font-tech text-[13px] uppercase tracking-[0.2em] text-[#E10600]">
               PODCAST CORNERS // WHERE IDEAS FIND THEIR VOICE
             </p>
             <h1 className="font-editorial mt-3 text-4xl font-bold uppercase leading-[1.02] tracking-[-0.02em] text-[#F5F5F5] sm:text-6xl lg:text-7xl">
@@ -32,10 +32,6 @@ export default function PodcastPage() {
               interviews, find a setup that brings your voice to life. Explore
               vibrant backdrops, statement seating, creative shadow lighting and
               thoughtfully arranged recording spaces.
-            </p>
-            <p className="font-tech mt-3 text-[11px] uppercase tracking-[0.12em] text-[#C0C0C0]/75">
-              Confirm specific microphone &amp; recording requirements when
-              booking.
             </p>
             <a
               href={getWhatsAppUrl(WHATSAPP_MESSAGES.podcast)}

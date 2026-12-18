@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { TestimonialsSection } from "@/components/TestimonialsSection";
 import {
   FACILITIES,
+  TESTIMONIALS,
   USE_CASES,
   WHATSAPP_MESSAGES,
   getWhatsAppUrl,
@@ -23,7 +25,7 @@ export default function StudioPage() {
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
           <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-7">
-              <p className="font-tech text-[11px] uppercase tracking-[0.2em] text-[#E10600]">
+              <p className="font-tech text-[13px] uppercase tracking-[0.2em] text-[#E10600]">
                 THE STUDIO
               </p>
               <h1 className="font-editorial mt-3 text-4xl font-bold uppercase leading-[1.02] tracking-[-0.02em] text-[#F5F5F5] sm:text-6xl">
@@ -40,9 +42,15 @@ export default function StudioPage() {
                 setups, curated backdrops, essential props and professional
                 lighting to make every creative session effortless.
               </p>
-              <p className="font-tech mt-4 text-xs uppercase tracking-[0.18em] text-[#F5F5F5]">
-                Made for Creators. Built for Creativity.
-              </p>
+              <a
+                href={getWhatsAppUrl(WHATSAPP_MESSAGES.photoshoot)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-6 flex w-full items-center justify-center gap-2 bg-[#E10600] px-6 py-3.5 text-center text-xs font-semibold uppercase tracking-[0.15em] text-white transition-colors hover:bg-[#B80500] sm:inline-flex sm:w-auto"
+              >
+                <span>Made for Creators. Built for Creativity.</span>
+                <ArrowUpRight className="h-4 w-4 shrink-0" />
+              </a>
             </div>
           </div>
 
@@ -50,8 +58,8 @@ export default function StudioPage() {
             <div className="relative aspect-[16/10] overflow-hidden border border-[#474746] bg-[#2A2A2A] lg:col-span-8">
               <Image
                 quality={90}
-                src="/images/podcast/09-tree-duo-lounge.jpg"
-                alt="Air Studios main floor with tree backdrop and cane armchairs"
+                src="/images/gallery/studio-floor-wide.jpg"
+                alt="Air Studios main floor with backdrops rigged side by side"
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 65vw"
@@ -62,8 +70,8 @@ export default function StudioPage() {
               <div className="relative aspect-square overflow-hidden sm:aspect-[4/3] border border-[#474746] bg-[#2A2A2A] lg:aspect-auto lg:flex-1">
                 <Image
                   quality={90}
-                  src="/images/props/08-chair-and-plant.jpg"
-                  alt="Studio lighting and seating detail at Air Studios"
+                  src="/images/gallery/lighting-setup.jpg"
+                  alt="Softboxes and lighting rig on the Air Studios floor"
                   fill
                   sizes="(max-width: 1024px) 100vw, 32vw"
                   className="object-cover"
@@ -72,8 +80,8 @@ export default function StudioPage() {
               <div className="relative aspect-square overflow-hidden sm:aspect-[4/3] border border-[#474746] bg-[#2A2A2A] lg:aspect-auto lg:flex-1">
                 <Image
                   quality={90}
-                  src="/images/props/10-diamond-shelf.jpg"
-                  alt="Diamond wooden wall shelf prop at Air Studios"
+                  src="/images/podcast/12-midnight-roundtable.jpg"
+                  alt="Midnight roundtable podcast setup at Air Studios"
                   fill
                   sizes="(max-width: 1024px) 100vw, 32vw"
                   className="object-cover"
@@ -89,7 +97,7 @@ export default function StudioPage() {
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
           <div className="grid gap-12 lg:grid-cols-12">
             <div className="lg:col-span-4">
-              <p className="font-tech text-[11px] uppercase tracking-[0.2em] text-[#E10600]">
+              <p className="font-tech text-[13px] uppercase tracking-[0.2em] text-[#E10600]">
                 STUDIO AMENITIES
               </p>
               <h2 className="font-editorial mt-3 text-3xl font-bold uppercase tracking-[-0.02em] text-[#F5F5F5] sm:text-5xl">
@@ -134,7 +142,7 @@ export default function StudioPage() {
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
           <div className="flex flex-col justify-between gap-6 border-b border-[#474746] pb-8 lg:flex-row lg:items-end">
             <div>
-              <p className="font-tech text-[11px] uppercase tracking-[0.2em] text-[#E10600]">
+              <p className="font-tech text-[13px] uppercase tracking-[0.2em] text-[#E10600]">
                 PRODUCTION POSSIBILITIES
               </p>
               <h2 className="font-editorial mt-2 text-3xl font-bold uppercase tracking-[-0.02em] text-[#F5F5F5] sm:text-5xl">
@@ -172,7 +180,7 @@ export default function StudioPage() {
 
           <div className="mt-12 flex flex-wrap items-center justify-between gap-6 border border-[#474746] bg-[#2A2A2A] p-6 sm:p-10">
             <div>
-              <p className="font-tech text-[11px] uppercase tracking-[0.2em] text-[#E10600]">
+              <p className="font-tech text-[13px] uppercase tracking-[0.2em] text-[#E10600]">
                 THE SPACE IS YOURS.
               </p>
               <h3 className="font-editorial mt-2 text-2xl font-bold uppercase tracking-[-0.01em] text-[#F5F5F5] sm:text-3xl">
@@ -191,6 +199,8 @@ export default function StudioPage() {
           </div>
         </div>
       </section>
+
+      <TestimonialsSection items={TESTIMONIALS.slice(3, 6)} bg="bg-[#2A2A2A]" />
     </div>
   );
 }

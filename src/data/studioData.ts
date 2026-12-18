@@ -473,6 +473,23 @@ export const PROPS_COLLECTION: StudioPhoto[] = [
   },
 ];
 
+export interface Testimonial {
+  /** YouTube Shorts id on the studio's channel. */
+  id: string;
+  title: string;
+}
+
+// Client review videos from youtube.com/@AirStudiosRentalSpace. Thumbnails live in
+// /public/images/testimonials/<id>.jpg.
+export const TESTIMONIALS: Testimonial[] = [
+  { id: "JHzKonbu3EI", title: "A Creator's Experience at Air Studios" },
+  { id: "jdHrbYV3_qk", title: "Another Happy Creator, Another Wonderful Experience" },
+  { id: "fakMV5FXfX0", title: "One Happy Review, Endless Creative Possibilities" },
+  { id: "pqR7tnIZEJY", title: "From Namakkal to Salem, All for a Great Shoot" },
+  { id: "WKO7nQ5ERGw", title: "A Great Studio Experience Makes Every Shoot Memorable" },
+  { id: "ksCbULyTowc", title: "Dhanu's Creative Shoot at Air Studios" },
+];
+
 export const USE_CASES = [
   {
     title: "Photoshoots",

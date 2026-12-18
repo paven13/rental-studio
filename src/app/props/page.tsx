@@ -16,11 +16,11 @@ export default function PropsPage() {
       <div className="mx-auto max-w-7xl px-5 pt-8 sm:px-8 lg:px-12">
         <div className="grid gap-8 border-b border-[#474746] pb-10 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <p className="font-tech text-[11px] uppercase tracking-[0.2em] text-[#E10600]">
+            <p className="font-tech text-[13px] uppercase tracking-[0.2em] text-[#E10600]">
               THE PROP COLLECTION
             </p>
-            <h1 className="font-editorial mt-3 text-4xl font-bold uppercase leading-[1.02] tracking-[-0.02em] text-[#F5F5F5] sm:text-6xl lg:text-7xl">
-              Studio Details<span className="text-[#E10600]">.</span>
+            <h1 className="font-editorial mt-3 text-4xl font-bold uppercase text-balance leading-[1.02] tracking-[-0.02em] text-[#F5F5F5] sm:text-6xl">
+              An Affair of Aesthetics<span className="text-[#E10600]">.</span>
             </h1>
           </div>
           <div className="lg:col-span-5">

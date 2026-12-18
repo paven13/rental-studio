@@ -130,7 +130,7 @@ export function BackdropsCatalogueClient() {
                   href={getWhatsAppUrl(WHATSAPP_MESSAGES.backdrop(item.label))}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-tech inline-flex shrink-0 items-center gap-1 text-[11px] uppercase tracking-[0.14em] text-[#E10600] transition-colors hover:text-[#F5F5F5]"
+                  className="font-tech inline-flex shrink-0 items-center gap-1 text-[12px] uppercase tracking-[0.14em] text-[#E10600] transition-colors hover:text-[#F5F5F5]"
                 >
                   <span>Enquire</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
