@@ -30,7 +30,7 @@ export default function ContactPage() {
           {/* Left: Address & Direct Channels */}
           <div className="space-y-10 lg:col-span-6">
             <div className="border-l-2 border-[#E10600] pl-6">
-              <p className="font-tech text-[13px] uppercase tracking-[0.18em] text-[#E10600]">
+              <p className="font-tech text-[15px] uppercase tracking-[0.18em] text-[#E10600]">
                 Studio Address
               </p>
               <p className="font-editorial mt-2 text-2xl font-bold uppercase tracking-[-0.01em] text-[#F5F5F5] sm:text-3xl">
@@ -115,7 +115,7 @@ export default function ContactPage() {
           {/* Right: Direct WhatsApp Booking Panel (first on phones) */}
           <div className="order-first lg:order-none lg:col-span-6">
             <div className="border border-[#474746] bg-[#2A2A2A] p-6 text-[#F5F5F5] sm:p-10">
-              <p className="font-tech text-[13px] uppercase tracking-[0.2em] text-[#E10600]">
+              <p className="font-tech text-[15px] uppercase tracking-[0.2em] text-[#E10600]">
                 The Stage Is Set. Are You?
               </p>
               <h2 className="font-editorial mt-3 text-3xl font-bold uppercase leading-tight text-[#F5F5F5] sm:text-4xl">

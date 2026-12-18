@@ -15,7 +15,7 @@ export function TestimonialsSection({
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         <div className="flex flex-col justify-between gap-4 border-b border-[#474746] pb-6 sm:flex-row sm:items-end">
           <div>
-            <p className="font-tech text-[13px] uppercase tracking-[0.18em] text-[#E10600]">
+            <p className="font-tech text-[15px] uppercase tracking-[0.18em] text-[#E10600]">
               Client Testimony
             </p>
             <h2 className="font-editorial mt-2 text-3xl font-bold uppercase tracking-[-0.02em] text-[#F5F5F5] sm:text-4xl">

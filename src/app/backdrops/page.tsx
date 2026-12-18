@@ -16,7 +16,7 @@ export default function BackdropsPage() {
       <div className="mx-auto max-w-7xl px-5 pt-8 sm:px-8 lg:px-12">
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <p className="font-tech text-[13px] uppercase tracking-[0.2em] text-[#E10600]">
+            <p className="font-tech text-[15px] uppercase tracking-[0.2em] text-[#E10600]">
               THE BACKDROP COLLECTION
             </p>
             <h1 className="font-editorial mt-3 text-4xl font-bold uppercase text-balance leading-[1.02] tracking-[-0.02em] text-[#F5F5F5] sm:text-6xl">

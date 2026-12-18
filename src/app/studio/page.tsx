@@ -25,7 +25,7 @@ export default function StudioPage() {
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
           <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-7">
-              <p className="font-tech text-[13px] uppercase tracking-[0.2em] text-[#E10600]">
+              <p className="font-tech text-[15px] uppercase tracking-[0.2em] text-[#E10600]">
                 THE STUDIO
               </p>
               <h1 className="font-editorial mt-3 text-4xl font-bold uppercase leading-[1.02] tracking-[-0.02em] text-[#F5F5F5] sm:text-6xl">
@@ -97,7 +97,7 @@ export default function StudioPage() {
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
           <div className="grid gap-12 lg:grid-cols-12">
             <div className="lg:col-span-4">
-              <p className="font-tech text-[13px] uppercase tracking-[0.2em] text-[#E10600]">
+              <p className="font-tech text-[15px] uppercase tracking-[0.2em] text-[#E10600]">
                 STUDIO AMENITIES
               </p>
               <h2 className="font-editorial mt-3 text-3xl font-bold uppercase tracking-[-0.02em] text-[#F5F5F5] sm:text-5xl">
@@ -142,7 +142,7 @@ export default function StudioPage() {
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
           <div className="flex flex-col justify-between gap-6 border-b border-[#474746] pb-8 lg:flex-row lg:items-end">
             <div>
-              <p className="font-tech text-[13px] uppercase tracking-[0.2em] text-[#E10600]">
+              <p className="font-tech text-[15px] uppercase tracking-[0.2em] text-[#E10600]">
                 PRODUCTION POSSIBILITIES
               </p>
               <h2 className="font-editorial mt-2 text-3xl font-bold uppercase tracking-[-0.02em] text-[#F5F5F5] sm:text-5xl">
@@ -180,7 +180,7 @@ export default function StudioPage() {
 
           <div className="mt-12 flex flex-wrap items-center justify-between gap-6 border border-[#474746] bg-[#2A2A2A] p-6 sm:p-10">
             <div>
-              <p className="font-tech text-[13px] uppercase tracking-[0.2em] text-[#E10600]">
+              <p className="font-tech text-[15px] uppercase tracking-[0.2em] text-[#E10600]">
                 THE SPACE IS YOURS.
               </p>
               <h3 className="font-editorial mt-2 text-2xl font-bold uppercase tracking-[-0.01em] text-[#F5F5F5] sm:text-3xl">

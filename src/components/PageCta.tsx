@@ -16,7 +16,7 @@ export function PageCta({
     <div className="mt-12 flex flex-wrap items-center justify-between gap-6 border border-[#474746] bg-[#2A2A2A] p-6 sm:mt-16 sm:p-10">
       <div className="max-w-2xl">
         {eyebrow && (
-          <p className="font-tech text-[13px] uppercase tracking-[0.2em] text-[#E10600]">
+          <p className="font-tech text-[15px] uppercase tracking-[0.2em] text-[#E10600]">
             {eyebrow}
           </p>
         )}
